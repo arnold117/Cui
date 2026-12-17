@@ -58,11 +58,13 @@ class OpenAIClient:
         )
         return response.choices[0].message.content or ""
 
-    def complete_json(self, system: str, user: str, retries: int = 2, schema: dict | None = None) -> dict:
+    def complete_json(self, system: str, user: str, retries: int = 2, schema: dict | None = None, **request) -> dict:
         """Structured JSON with one json_object-hinted attempt, then plain
         retries. The hint stops the model wasting a whole attempt on fences /
         prose (a failed attempt can cost 30s+ on slow providers). ``schema`` is
-        accepted for interface parity and ignored (json_object has no schema)."""
+        accepted for interface parity and ignored (json_object has no schema).
+        ``request`` goes to chat.completions.create as is, e.g. ``timeout`` or
+        ``extra_body`` (DeepSeek's thinking switch)."""
         last_raw = ""
         for attempt in range(retries + 1):
             kwargs = {
@@ -72,6 +74,7 @@ class OpenAIClient:
                     {"role": "user", "content": user},
                 ],
                 "temperature": 0.1,
+                **request,
             }
             if attempt == 0:
                 try:
