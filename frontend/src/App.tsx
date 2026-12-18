@@ -10,6 +10,7 @@ import { ParkDesk } from "./features/finalized-assumption/ParkDesk"
 import { AppRouter, useNavigation } from "./router"
 
 const ResearchUniversePrototype = lazy(() => import("./prototypes/ResearchUniversePrototype"))
+const FlowPage = lazy(() => import("./features/flow/FlowPage"))
 function RetiredPath({ pathname }: { pathname: string }) { return <UniverseShell><section className="ru-start-station ru-retired-path"><p className="ru-kicker">路径已退役</p><h1>这里不再是研究宇宙的入口。</h1><p className="ru-reading-copy"><code>{pathname}</code> 属于旧版界面，不能进入新的研究宇宙。旧记录仍可在只读 archive 中查看。</p><a className="ru-retired-link" href="/archive">查看旧记录</a></section></UniverseShell> }
 function Redirect({ to }: { to: string }) { const { navigate } = useNavigation(); useEffect(() => { navigate(to, { replace: true }) }, [navigate, to]); return null }
 /** 旧整页地址 /review-rounds/:rid:先读这一轮拿 workspace_id,再 replace 到旅程页右侧面(不在历史里留一跳) */
@@ -26,6 +27,8 @@ function RoutedApp() {
   const artifactMatch = pathname.match(/^\/artifact\/([^/]+)$/); const archiveArtifactMatch = pathname.match(/^\/archive\/artifacts\/([^/]+)$/)
   const workspaceMatch = pathname.match(/^\/workspaces\/([^/]+)$/); const dialogueMatch = pathname.match(/^\/workspaces\/([^/]+)\/dialogue$/); const forgeMatch = pathname.match(/^\/workspaces\/([^/]+)\/forge\/([^/]+)$/); const roundMatch = pathname.match(/^\/workspaces\/([^/]+)\/rounds\/([^/]+)$/); const reviewMatch = pathname.match(/^\/review-rounds\/([^/]+)$/); const directionMatch = pathname.match(/^\/directions\/([^/]+)$/); const prototypeVariant = new URLSearchParams(search).get("variant")
   if (pathname === "/__prototype/research-universe" && ["A", "B", "C", "D"].includes(prototypeVariant ?? "")) return <Suspense fallback={null}><ResearchUniversePrototype variant={prototypeVariant as "A" | "B" | "C" | "D"} /></Suspense>
+  const flowMatch = pathname.match(/^\/flow(?:\/([^/]+))?\/?$/)
+  if (flowMatch) return <Suspense fallback={null}><FlowPage workspaceId={flowMatch[1]} /></Suspense>
   if (dialogueMatch) return <Redirect to={`/workspaces/${dialogueMatch[1]}`} />
   if (pathname === "/archive") return <LegacyArchive />
   if (archiveArtifactMatch) return <LegacyArchive artifactId={archiveArtifactMatch[1]} />

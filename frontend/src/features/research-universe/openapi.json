@@ -78,6 +78,116 @@
         "title": "AnchorCommand",
         "type": "object"
       },
+      "Answer": {
+        "properties": {
+          "about": {
+            "enum": [
+              "term",
+              "other"
+            ],
+            "title": "About",
+            "type": "string"
+          },
+          "anchor": {
+            "$ref": "#/components/schemas/FlowAnchor"
+          },
+          "at": {
+            "format": "date-time",
+            "title": "At",
+            "type": "string"
+          },
+          "explanation": {
+            "title": "Explanation",
+            "type": "string"
+          },
+          "id": {
+            "title": "Id",
+            "type": "string"
+          },
+          "partial": {
+            "title": "Partial",
+            "type": "boolean"
+          },
+          "question": {
+            "title": "Question",
+            "type": "string"
+          },
+          "quote": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/FlowAnchor"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "quote_status": {
+            "enum": [
+              "found",
+              "absent",
+              "unverified"
+            ],
+            "title": "Quote Status",
+            "type": "string"
+          },
+          "term": {
+            "title": "Term",
+            "type": "string"
+          },
+          "usage": {
+            "title": "Usage",
+            "type": "string"
+          },
+          "usage_quote": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/FlowAnchor"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "uses": {
+            "items": {
+              "maxItems": 3,
+              "minItems": 3,
+              "prefixItems": [
+                {
+                  "type": "integer"
+                },
+                {
+                  "type": "integer"
+                },
+                {
+                  "type": "integer"
+                }
+              ],
+              "type": "array"
+            },
+            "title": "Uses",
+            "type": "array"
+          }
+        },
+        "required": [
+          "id",
+          "question",
+          "anchor",
+          "about",
+          "term",
+          "uses",
+          "quote",
+          "quote_status",
+          "explanation",
+          "usage",
+          "usage_quote",
+          "partial",
+          "at"
+        ],
+        "title": "Answer",
+        "type": "object"
+      },
       "AnswerCommand": {
         "properties": {
           "answer_text": {
@@ -245,6 +355,199 @@
         "title": "AttachDirectionCommand",
         "type": "object"
       },
+      "Before": {
+        "properties": {
+          "against": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/FlowAgainst"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "check": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/FlowCheck"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "text": {
+            "title": "Text",
+            "type": "string"
+          }
+        },
+        "required": [
+          "text",
+          "check",
+          "against"
+        ],
+        "title": "Before",
+        "type": "object"
+      },
+      "Beside": {
+        "properties": {
+          "byline": {
+            "title": "Byline",
+            "type": "string"
+          },
+          "cite": {
+            "title": "Cite",
+            "type": "string"
+          },
+          "ref": {
+            "title": "Ref",
+            "type": "string"
+          },
+          "title": {
+            "title": "Title",
+            "type": "string"
+          },
+          "url": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Url"
+          }
+        },
+        "required": [
+          "ref",
+          "title",
+          "cite",
+          "byline",
+          "url"
+        ],
+        "title": "Beside",
+        "type": "object"
+      },
+      "Block": {
+        "properties": {
+          "kind": {
+            "enum": [
+              "h",
+              "p",
+              "caption",
+              "table",
+              "gap"
+            ],
+            "title": "Kind",
+            "type": "string"
+          },
+          "page": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Page"
+          },
+          "text": {
+            "title": "Text",
+            "type": "string"
+          }
+        },
+        "required": [
+          "kind",
+          "text"
+        ],
+        "title": "Block",
+        "type": "object"
+      },
+      "Board": {
+        "description": "The user's sentences of one thing: lines between them, and their places in the outline (as ids, never as text).",
+        "properties": {
+          "guess_due": {
+            "title": "Guess Due",
+            "type": "boolean"
+          },
+          "guesses": {
+            "items": {
+              "$ref": "#/components/schemas/Guess"
+            },
+            "title": "Guesses",
+            "type": "array"
+          },
+          "last_step": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Last Step"
+          },
+          "left": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Left",
+            "type": "array"
+          },
+          "links": {
+            "items": {
+              "$ref": "#/components/schemas/Link"
+            },
+            "title": "Links",
+            "type": "array"
+          },
+          "rows": {
+            "additionalProperties": {
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            },
+            "propertyNames": {
+              "enum": [
+                "background",
+                "question",
+                "open",
+                "plan"
+              ]
+            },
+            "title": "Rows",
+            "type": "object"
+          },
+          "sentences": {
+            "items": {
+              "$ref": "#/components/schemas/Sentence"
+            },
+            "title": "Sentences",
+            "type": "array"
+          },
+          "sort_due": {
+            "title": "Sort Due",
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "sentences",
+          "links",
+          "guesses",
+          "guess_due",
+          "rows",
+          "left",
+          "sort_due",
+          "last_step"
+        ],
+        "title": "Board",
+        "type": "object"
+      },
       "BranchCommand": {
         "properties": {
           "command_id": {
@@ -323,6 +626,24 @@
           "original_text"
         ],
         "title": "CaptureCommand",
+        "type": "object"
+      },
+      "CheckCommand": {
+        "properties": {
+          "again": {
+            "default": false,
+            "title": "Again",
+            "type": "boolean"
+          },
+          "note_id": {
+            "title": "Note Id",
+            "type": "string"
+          }
+        },
+        "required": [
+          "note_id"
+        ],
+        "title": "CheckCommand",
         "type": "object"
       },
       "CitationCheck": {
@@ -983,6 +1304,30 @@
         "title": "DraftTextResponse",
         "type": "object"
       },
+      "Elsewhere": {
+        "description": "The line was put into this other thing.",
+        "properties": {
+          "name": {
+            "title": "Name",
+            "type": "string"
+          },
+          "note_id": {
+            "title": "Note Id",
+            "type": "string"
+          },
+          "workspace_id": {
+            "title": "Workspace Id",
+            "type": "string"
+          }
+        },
+        "required": [
+          "workspace_id",
+          "name",
+          "note_id"
+        ],
+        "title": "Elsewhere",
+        "type": "object"
+      },
       "ExternalRef": {
         "properties": {
           "excerpt": {
@@ -1013,6 +1358,431 @@
           "excerpt"
         ],
         "title": "ExternalRef",
+        "type": "object"
+      },
+      "FindCommand": {
+        "properties": {
+          "again": {
+            "default": false,
+            "title": "Again",
+            "type": "boolean"
+          },
+          "search_id": {
+            "title": "Search Id",
+            "type": "string"
+          }
+        },
+        "required": [
+          "search_id"
+        ],
+        "title": "FindCommand",
+        "type": "object"
+      },
+      "FlowAgainst": {
+        "additionalProperties": false,
+        "description": "Papers whose result goes against the sentence; ``contrary`` is the claim that was searched.",
+        "properties": {
+          "contrary": {
+            "title": "Contrary",
+            "type": "string"
+          },
+          "failures": {
+            "items": {
+              "$ref": "#/components/schemas/FlowCheckFailure"
+            },
+            "title": "Failures",
+            "type": "array"
+          },
+          "papers": {
+            "items": {
+              "$ref": "#/components/schemas/FlowCheckQuote"
+            },
+            "title": "Papers",
+            "type": "array"
+          }
+        },
+        "required": [
+          "contrary",
+          "papers",
+          "failures"
+        ],
+        "title": "FlowAgainst",
+        "type": "object"
+      },
+      "FlowAnchor": {
+        "additionalProperties": false,
+        "description": "A place in one stored paper text. Empty ``quote`` = the whole block.",
+        "properties": {
+          "block": {
+            "minimum": 0.0,
+            "title": "Block",
+            "type": "integer"
+          },
+          "end": {
+            "default": 0,
+            "minimum": 0.0,
+            "title": "End",
+            "type": "integer"
+          },
+          "paper_id": {
+            "title": "Paper Id",
+            "type": "string"
+          },
+          "quote": {
+            "default": "",
+            "title": "Quote",
+            "type": "string"
+          },
+          "start": {
+            "default": 0,
+            "minimum": 0.0,
+            "title": "Start",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "paper_id",
+          "block"
+        ],
+        "title": "FlowAnchor",
+        "type": "object"
+      },
+      "FlowCheck": {
+        "additionalProperties": false,
+        "description": "Has anyone done this already? ``skipped`` = did not read like something papers can answer.",
+        "properties": {
+          "all_spans_done": {
+            "default": false,
+            "title": "All Spans Done",
+            "type": "boolean"
+          },
+          "failures": {
+            "default": [],
+            "items": {
+              "$ref": "#/components/schemas/FlowCheckFailure"
+            },
+            "title": "Failures",
+            "type": "array"
+          },
+          "skipped": {
+            "default": false,
+            "title": "Skipped",
+            "type": "boolean"
+          },
+          "spans": {
+            "default": [],
+            "items": {
+              "$ref": "#/components/schemas/FlowCheckSpan"
+            },
+            "title": "Spans",
+            "type": "array"
+          },
+          "topic": {
+            "default": "",
+            "title": "Topic",
+            "type": "string"
+          },
+          "whole": {
+            "default": [],
+            "items": {
+              "$ref": "#/components/schemas/FlowCheckWhole"
+            },
+            "title": "Whole",
+            "type": "array"
+          }
+        },
+        "title": "FlowCheck",
+        "type": "object"
+      },
+      "FlowCheckFailure": {
+        "additionalProperties": false,
+        "properties": {
+          "query": {
+            "title": "Query",
+            "type": "string"
+          },
+          "reason": {
+            "title": "Reason",
+            "type": "string"
+          },
+          "stage": {
+            "enum": [
+              "search",
+              "judge"
+            ],
+            "title": "Stage",
+            "type": "string"
+          }
+        },
+        "required": [
+          "stage",
+          "query",
+          "reason"
+        ],
+        "title": "FlowCheckFailure",
+        "type": "object"
+      },
+      "FlowCheckQuote": {
+        "additionalProperties": false,
+        "properties": {
+          "authors": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Authors",
+            "type": "array"
+          },
+          "cite": {
+            "title": "Cite",
+            "type": "string"
+          },
+          "diff": {
+            "title": "Diff",
+            "type": "string"
+          },
+          "doi": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Doi"
+          },
+          "identified": {
+            "title": "Identified",
+            "type": "boolean"
+          },
+          "quote": {
+            "title": "Quote",
+            "type": "string"
+          },
+          "relation": {
+            "enum": [
+              "done_same",
+              "done_opposite",
+              "near"
+            ],
+            "title": "Relation",
+            "type": "string"
+          },
+          "seen": {
+            "enum": [
+              "abstract",
+              "part"
+            ],
+            "title": "Seen",
+            "type": "string"
+          },
+          "this_paper": {
+            "title": "This Paper",
+            "type": "boolean"
+          },
+          "title": {
+            "title": "Title",
+            "type": "string"
+          },
+          "url": {
+            "title": "Url",
+            "type": "string"
+          },
+          "year": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Year"
+          }
+        },
+        "required": [
+          "title",
+          "cite",
+          "authors",
+          "year",
+          "doi",
+          "url",
+          "identified",
+          "seen",
+          "this_paper",
+          "relation",
+          "quote",
+          "diff"
+        ],
+        "title": "FlowCheckQuote",
+        "type": "object"
+      },
+      "FlowCheckSpan": {
+        "additionalProperties": false,
+        "properties": {
+          "papers": {
+            "items": {
+              "$ref": "#/components/schemas/FlowCheckQuote"
+            },
+            "title": "Papers",
+            "type": "array"
+          },
+          "status": {
+            "enum": [
+              "done",
+              "done_opposite",
+              "near",
+              "not_found_quick",
+              "search_failed"
+            ],
+            "title": "Status",
+            "type": "string"
+          },
+          "text": {
+            "title": "Text",
+            "type": "string"
+          }
+        },
+        "required": [
+          "text",
+          "status",
+          "papers"
+        ],
+        "title": "FlowCheckSpan",
+        "type": "object"
+      },
+      "FlowCheckWhole": {
+        "additionalProperties": false,
+        "properties": {
+          "authors": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Authors",
+            "type": "array"
+          },
+          "cite": {
+            "title": "Cite",
+            "type": "string"
+          },
+          "doi": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Doi"
+          },
+          "identified": {
+            "title": "Identified",
+            "type": "boolean"
+          },
+          "opposite": {
+            "title": "Opposite",
+            "type": "boolean"
+          },
+          "seen": {
+            "enum": [
+              "abstract",
+              "part"
+            ],
+            "title": "Seen",
+            "type": "string"
+          },
+          "this_paper": {
+            "title": "This Paper",
+            "type": "boolean"
+          },
+          "title": {
+            "title": "Title",
+            "type": "string"
+          },
+          "url": {
+            "title": "Url",
+            "type": "string"
+          },
+          "year": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Year"
+          }
+        },
+        "required": [
+          "title",
+          "cite",
+          "authors",
+          "year",
+          "doi",
+          "url",
+          "identified",
+          "seen",
+          "this_paper",
+          "opposite"
+        ],
+        "title": "FlowCheckWhole",
+        "type": "object"
+      },
+      "FlowSearchFailure": {
+        "additionalProperties": false,
+        "properties": {
+          "query": {
+            "title": "Query",
+            "type": "string"
+          },
+          "reason": {
+            "title": "Reason",
+            "type": "string"
+          },
+          "stage": {
+            "enum": [
+              "search",
+              "identify",
+              "judge"
+            ],
+            "title": "Stage",
+            "type": "string"
+          }
+        },
+        "required": [
+          "stage",
+          "query",
+          "reason"
+        ],
+        "title": "FlowSearchFailure",
+        "type": "object"
+      },
+      "FlowSeenQuote": {
+        "additionalProperties": false,
+        "description": "A sentence from another paper that was on screen.",
+        "properties": {
+          "cite": {
+            "title": "Cite",
+            "type": "string"
+          },
+          "quote": {
+            "title": "Quote",
+            "type": "string"
+          },
+          "url": {
+            "title": "Url",
+            "type": "string"
+          }
+        },
+        "required": [
+          "cite",
+          "url",
+          "quote"
+        ],
+        "title": "FlowSeenQuote",
         "type": "object"
       },
       "ForgeCommand": {
@@ -1047,6 +1817,108 @@
           "release_id"
         ],
         "title": "ForgeCommand",
+        "type": "object"
+      },
+      "FoundPaper": {
+        "additionalProperties": false,
+        "properties": {
+          "byline": {
+            "title": "Byline",
+            "type": "string"
+          },
+          "cite": {
+            "title": "Cite",
+            "type": "string"
+          },
+          "did": {
+            "title": "Did",
+            "type": "string"
+          },
+          "full": {
+            "enum": [
+              "yes",
+              "no",
+              "unknown"
+            ],
+            "title": "Full",
+            "type": "string"
+          },
+          "key": {
+            "title": "Key",
+            "type": "string"
+          },
+          "note_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Note Id"
+          },
+          "note_text": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Note Text"
+          },
+          "open_with": {
+            "title": "Open With",
+            "type": "string"
+          },
+          "opened": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Opened"
+          },
+          "quote": {
+            "title": "Quote",
+            "type": "string"
+          },
+          "seen": {
+            "enum": [
+              "abstract",
+              "part"
+            ],
+            "title": "Seen",
+            "type": "string"
+          },
+          "title": {
+            "title": "Title",
+            "type": "string"
+          },
+          "url": {
+            "title": "Url",
+            "type": "string"
+          }
+        },
+        "required": [
+          "key",
+          "title",
+          "cite",
+          "byline",
+          "url",
+          "open_with",
+          "did",
+          "quote",
+          "seen",
+          "full",
+          "opened"
+        ],
+        "title": "FoundPaper",
         "type": "object"
       },
       "GapDecisionCommand": {
@@ -1137,6 +2009,24 @@
         "title": "GenerateEvidenceCandidateCommand",
         "type": "object"
       },
+      "Guess": {
+        "properties": {
+          "a": {
+            "title": "A",
+            "type": "string"
+          },
+          "b": {
+            "title": "B",
+            "type": "string"
+          }
+        },
+        "required": [
+          "a",
+          "b"
+        ],
+        "title": "Guess",
+        "type": "object"
+      },
       "HTTPValidationError": {
         "properties": {
           "detail": {
@@ -1148,6 +2038,216 @@
           }
         },
         "title": "HTTPValidationError",
+        "type": "object"
+      },
+      "Home": {
+        "properties": {
+          "red": {
+            "default": [],
+            "items": {
+              "$ref": "#/components/schemas/Red"
+            },
+            "title": "Red",
+            "type": "array"
+          },
+          "things": {
+            "items": {
+              "$ref": "#/components/schemas/InHand"
+            },
+            "title": "Things",
+            "type": "array"
+          }
+        },
+        "required": [
+          "things"
+        ],
+        "title": "Home",
+        "type": "object"
+      },
+      "InHand": {
+        "properties": {
+          "at": {
+            "format": "date-time",
+            "title": "At",
+            "type": "string"
+          },
+          "check": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/FlowCheck"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "failed": {
+            "title": "Failed",
+            "type": "boolean"
+          },
+          "note": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/LastNote"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "offered": {
+            "title": "Offered",
+            "type": "integer"
+          },
+          "paper": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/PaperName"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "papers": {
+            "items": {
+              "$ref": "#/components/schemas/PaperName"
+            },
+            "title": "Papers",
+            "type": "array"
+          },
+          "running": {
+            "anyOf": [
+              {
+                "enum": [
+                  "check",
+                  "find"
+                ],
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Running"
+          },
+          "topic": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Topic"
+          },
+          "workspace_id": {
+            "title": "Workspace Id",
+            "type": "string"
+          }
+        },
+        "required": [
+          "workspace_id",
+          "topic",
+          "papers",
+          "paper",
+          "at",
+          "note",
+          "check",
+          "running",
+          "offered",
+          "failed"
+        ],
+        "title": "InHand",
+        "type": "object"
+      },
+      "LastNote": {
+        "properties": {
+          "at": {
+            "format": "date-time",
+            "title": "At",
+            "type": "string"
+          },
+          "cite": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Cite"
+          },
+          "quote": {
+            "title": "Quote",
+            "type": "string"
+          },
+          "text": {
+            "title": "Text",
+            "type": "string"
+          }
+        },
+        "required": [
+          "text",
+          "cite",
+          "quote",
+          "at"
+        ],
+        "title": "LastNote",
+        "type": "object"
+      },
+      "Link": {
+        "properties": {
+          "a": {
+            "title": "A",
+            "type": "string"
+          },
+          "a_was": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "A Was"
+          },
+          "b": {
+            "title": "B",
+            "type": "string"
+          },
+          "b_was": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "B Was"
+          },
+          "step_id": {
+            "title": "Step Id",
+            "type": "string"
+          },
+          "text": {
+            "title": "Text",
+            "type": "string"
+          }
+        },
+        "required": [
+          "a",
+          "b",
+          "text",
+          "step_id",
+          "a_was",
+          "b_was"
+        ],
+        "title": "Link",
         "type": "object"
       },
       "LiteratureChallengeCommand": {
@@ -1243,6 +2343,23 @@
         "title": "LiteratureSearchResponse",
         "type": "object"
       },
+      "LookCommand": {
+        "properties": {
+          "what": {
+            "enum": [
+              "pairs",
+              "rows"
+            ],
+            "title": "What",
+            "type": "string"
+          }
+        },
+        "required": [
+          "what"
+        ],
+        "title": "LookCommand",
+        "type": "object"
+      },
       "MaterialCommand": {
         "properties": {
           "command_id": {
@@ -1326,6 +2443,139 @@
         "title": "MaterialSelectionCommand",
         "type": "object"
       },
+      "MoveCommand": {
+        "properties": {
+          "command_id": {
+            "title": "Command Id",
+            "type": "string"
+          },
+          "note_id": {
+            "title": "Note Id",
+            "type": "string"
+          },
+          "place": {
+            "$ref": "#/components/schemas/Place"
+          }
+        },
+        "required": [
+          "command_id",
+          "note_id",
+          "place"
+        ],
+        "title": "MoveCommand",
+        "type": "object"
+      },
+      "Note": {
+        "properties": {
+          "against": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/FlowAgainst"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "anchor": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/FlowAnchor"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "at": {
+            "format": "date-time",
+            "title": "At",
+            "type": "string"
+          },
+          "before": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Before"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "check": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/FlowCheck"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "guessed": {
+            "title": "Guessed",
+            "type": "boolean"
+          },
+          "history": {
+            "items": {
+              "$ref": "#/components/schemas/OldWording"
+            },
+            "title": "History",
+            "type": "array"
+          },
+          "id": {
+            "title": "Id",
+            "type": "string"
+          },
+          "lost": {
+            "title": "Lost",
+            "type": "boolean"
+          },
+          "paused": {
+            "title": "Paused",
+            "type": "boolean"
+          },
+          "probes": {
+            "items": {
+              "$ref": "#/components/schemas/Probe"
+            },
+            "title": "Probes",
+            "type": "array"
+          },
+          "reworded_step": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Reworded Step"
+          },
+          "text": {
+            "title": "Text",
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "text",
+          "anchor",
+          "guessed",
+          "lost",
+          "history",
+          "reworded_step",
+          "at",
+          "check",
+          "against",
+          "before",
+          "probes",
+          "paused"
+        ],
+        "title": "Note",
+        "type": "object"
+      },
       "NoteCommand": {
         "properties": {
           "command_id": {
@@ -1349,6 +2599,134 @@
           "text"
         ],
         "title": "NoteCommand",
+        "type": "object"
+      },
+      "OldWording": {
+        "properties": {
+          "seen": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Seen",
+            "type": "array"
+          },
+          "text": {
+            "title": "Text",
+            "type": "string"
+          }
+        },
+        "required": [
+          "text",
+          "seen"
+        ],
+        "title": "OldWording",
+        "type": "object"
+      },
+      "OpenCommand": {
+        "properties": {
+          "as": {
+            "anyOf": [
+              {
+                "const": "find",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "As"
+          },
+          "command_id": {
+            "title": "Command Id",
+            "type": "string"
+          },
+          "text": {
+            "maxLength": 2000,
+            "minLength": 1,
+            "title": "Text",
+            "type": "string"
+          },
+          "workspace_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Workspace Id"
+          }
+        },
+        "required": [
+          "command_id",
+          "text"
+        ],
+        "title": "OpenCommand",
+        "type": "object"
+      },
+      "Opened": {
+        "properties": {
+          "other": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Elsewhere"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "paper": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Paper"
+          },
+          "step_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Step Id"
+          },
+          "workspace_id": {
+            "title": "Workspace Id",
+            "type": "string"
+          }
+        },
+        "required": [
+          "workspace_id",
+          "paper"
+        ],
+        "title": "Opened",
+        "type": "object"
+      },
+      "OpposeCommand": {
+        "properties": {
+          "again": {
+            "default": false,
+            "title": "Again",
+            "type": "boolean"
+          },
+          "note_id": {
+            "title": "Note Id",
+            "type": "string"
+          }
+        },
+        "required": [
+          "note_id"
+        ],
+        "title": "OpposeCommand",
         "type": "object"
       },
       "OrientationCommand": {
@@ -1390,6 +2768,137 @@
         "title": "OrientationResponse",
         "type": "object"
       },
+      "PairCommand": {
+        "properties": {
+          "a": {
+            "title": "A",
+            "type": "string"
+          },
+          "b": {
+            "title": "B",
+            "type": "string"
+          },
+          "command_id": {
+            "title": "Command Id",
+            "type": "string"
+          }
+        },
+        "required": [
+          "command_id",
+          "a",
+          "b"
+        ],
+        "title": "PairCommand",
+        "type": "object"
+      },
+      "Paper": {
+        "properties": {
+          "blocks": {
+            "items": {
+              "$ref": "#/components/schemas/Block"
+            },
+            "title": "Blocks",
+            "type": "array"
+          },
+          "byline": {
+            "title": "Byline",
+            "type": "string"
+          },
+          "cite": {
+            "title": "Cite",
+            "type": "string"
+          },
+          "has_pdf": {
+            "title": "Has Pdf",
+            "type": "boolean"
+          },
+          "id": {
+            "title": "Id",
+            "type": "string"
+          },
+          "missing_reason": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Missing Reason"
+          },
+          "ref": {
+            "title": "Ref",
+            "type": "string"
+          },
+          "scope": {
+            "enum": [
+              "full",
+              "part",
+              "abstract"
+            ],
+            "title": "Scope",
+            "type": "string"
+          },
+          "title": {
+            "title": "Title",
+            "type": "string"
+          },
+          "url": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Url"
+          }
+        },
+        "required": [
+          "ref",
+          "id",
+          "title",
+          "cite",
+          "byline",
+          "url",
+          "scope",
+          "missing_reason",
+          "has_pdf",
+          "blocks"
+        ],
+        "title": "Paper",
+        "type": "object"
+      },
+      "PaperName": {
+        "properties": {
+          "byline": {
+            "title": "Byline",
+            "type": "string"
+          },
+          "cite": {
+            "title": "Cite",
+            "type": "string"
+          },
+          "ref": {
+            "title": "Ref",
+            "type": "string"
+          },
+          "title": {
+            "title": "Title",
+            "type": "string"
+          }
+        },
+        "required": [
+          "ref",
+          "title",
+          "cite",
+          "byline"
+        ],
+        "title": "PaperName",
+        "type": "object"
+      },
       "PauseCommand": {
         "properties": {
           "command_id": {
@@ -1418,6 +2927,189 @@
           "expected_sequence"
         ],
         "title": "PauseCommand",
+        "type": "object"
+      },
+      "Place": {
+        "properties": {
+          "block": {
+            "minimum": 0.0,
+            "title": "Block",
+            "type": "integer"
+          },
+          "end": {
+            "default": 0,
+            "minimum": 0.0,
+            "title": "End",
+            "type": "integer"
+          },
+          "start": {
+            "default": 0,
+            "minimum": 0.0,
+            "title": "Start",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "block"
+        ],
+        "title": "Place",
+        "type": "object"
+      },
+      "PlaceCommand": {
+        "properties": {
+          "before": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Before"
+          },
+          "command_id": {
+            "title": "Command Id",
+            "type": "string"
+          },
+          "note_id": {
+            "title": "Note Id",
+            "type": "string"
+          },
+          "row": {
+            "anyOf": [
+              {
+                "enum": [
+                  "background",
+                  "question",
+                  "open",
+                  "plan"
+                ],
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Row"
+          }
+        },
+        "required": [
+          "command_id",
+          "note_id",
+          "row"
+        ],
+        "title": "PlaceCommand",
+        "type": "object"
+      },
+      "Probe": {
+        "properties": {
+          "answer": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Answer"
+          },
+          "answer_step": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Answer Step"
+          },
+          "id": {
+            "title": "Id",
+            "type": "string"
+          },
+          "question": {
+            "title": "Question",
+            "type": "string"
+          },
+          "seen": {
+            "$ref": "#/components/schemas/FlowSeenQuote"
+          },
+          "text": {
+            "title": "Text",
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "text",
+          "question",
+          "seen",
+          "answer",
+          "answer_step"
+        ],
+        "title": "Probe",
+        "type": "object"
+      },
+      "ProbeCommand": {
+        "properties": {
+          "again": {
+            "default": false,
+            "title": "Again",
+            "type": "boolean"
+          },
+          "command_id": {
+            "title": "Command Id",
+            "type": "string"
+          },
+          "note_id": {
+            "title": "Note Id",
+            "type": "string"
+          },
+          "quotes": {
+            "items": {
+              "type": "string"
+            },
+            "maxItems": 2,
+            "minItems": 1,
+            "title": "Quotes",
+            "type": "array"
+          }
+        },
+        "required": [
+          "command_id",
+          "note_id",
+          "quotes"
+        ],
+        "title": "ProbeCommand",
+        "type": "object"
+      },
+      "ProbeView": {
+        "properties": {
+          "view": {
+            "title": "View",
+            "type": "string"
+          }
+        },
+        "required": [
+          "view"
+        ],
+        "title": "ProbeView",
+        "type": "object"
+      },
+      "ProbeViewCommand": {
+        "properties": {
+          "probe_id": {
+            "title": "Probe Id",
+            "type": "string"
+          }
+        },
+        "required": [
+          "probe_id"
+        ],
+        "title": "ProbeViewCommand",
         "type": "object"
       },
       "ProposeCandidateCommand": {
@@ -1535,6 +3227,54 @@
           "counterexample_invitation"
         ],
         "title": "ProposeGapCommand",
+        "type": "object"
+      },
+      "Red": {
+        "properties": {
+          "block": {
+            "title": "Block",
+            "type": "integer"
+          },
+          "cite": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Cite"
+          },
+          "halves": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Halves",
+            "type": "array"
+          },
+          "ref": {
+            "title": "Ref",
+            "type": "string"
+          },
+          "text": {
+            "title": "Text",
+            "type": "string"
+          },
+          "workspace_id": {
+            "title": "Workspace Id",
+            "type": "string"
+          }
+        },
+        "required": [
+          "workspace_id",
+          "ref",
+          "cite",
+          "block",
+          "text",
+          "halves"
+        ],
+        "title": "Red",
         "type": "object"
       },
       "RelatedWorkDraftCommand": {
@@ -1711,6 +3451,548 @@
         "title": "RephraseDirectionCommand",
         "type": "object"
       },
+      "Said": {
+        "properties": {
+          "back": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Back"
+          },
+          "did": {
+            "enum": [
+              "note",
+              "answer",
+              "revise",
+              "undo",
+              "view",
+              "not_built",
+              "check",
+              "polish",
+              "oppose",
+              "probe",
+              "reply",
+              "pause",
+              "ask_me",
+              "read",
+              "find",
+              "elsewhere",
+              "weave",
+              "outline",
+              "link"
+            ],
+            "title": "Did",
+            "type": "string"
+          },
+          "item_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Item Id"
+          },
+          "other": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Elsewhere"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "step_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Step Id"
+          },
+          "thread": {
+            "$ref": "#/components/schemas/Thread"
+          }
+        },
+        "required": [
+          "did",
+          "thread"
+        ],
+        "title": "Said",
+        "type": "object"
+      },
+      "SayCommand": {
+        "properties": {
+          "as": {
+            "anyOf": [
+              {
+                "enum": [
+                  "note",
+                  "question",
+                  "reply",
+                  "find"
+                ],
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "As"
+          },
+          "command_id": {
+            "title": "Command Id",
+            "type": "string"
+          },
+          "first_visible": {
+            "default": 0,
+            "title": "First Visible",
+            "type": "integer"
+          },
+          "instead_of": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Instead Of"
+          },
+          "last_visible": {
+            "default": 0,
+            "title": "Last Visible",
+            "type": "integer"
+          },
+          "pair": {
+            "default": [],
+            "items": {
+              "type": "string"
+            },
+            "maxItems": 2,
+            "title": "Pair",
+            "type": "array"
+          },
+          "polishing": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Polishing"
+          },
+          "probe_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Probe Id"
+          },
+          "quotes": {
+            "default": [],
+            "items": {
+              "type": "string"
+            },
+            "maxItems": 2,
+            "title": "Quotes",
+            "type": "array"
+          },
+          "reading": {
+            "default": 0,
+            "title": "Reading",
+            "type": "integer"
+          },
+          "row": {
+            "anyOf": [
+              {
+                "enum": [
+                  "background",
+                  "question",
+                  "open",
+                  "plan"
+                ],
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Row"
+          },
+          "screen": {
+            "anyOf": [
+              {
+                "enum": [
+                  "link",
+                  "outline"
+                ],
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Screen"
+          },
+          "selection": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Place"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "text": {
+            "maxLength": 5000,
+            "minLength": 1,
+            "title": "Text",
+            "type": "string"
+          }
+        },
+        "required": [
+          "command_id",
+          "text"
+        ],
+        "title": "SayCommand",
+        "type": "object"
+      },
+      "Search": {
+        "properties": {
+          "failures": {
+            "items": {
+              "$ref": "#/components/schemas/FlowSearchFailure"
+            },
+            "title": "Failures",
+            "type": "array"
+          },
+          "id": {
+            "title": "Id",
+            "type": "string"
+          },
+          "papers": {
+            "items": {
+              "$ref": "#/components/schemas/FoundPaper"
+            },
+            "title": "Papers",
+            "type": "array"
+          },
+          "pending": {
+            "title": "Pending",
+            "type": "boolean"
+          },
+          "queries": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Queries",
+            "type": "array"
+          },
+          "short": {
+            "title": "Short",
+            "type": "boolean"
+          },
+          "topic": {
+            "title": "Topic",
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "topic",
+          "papers",
+          "queries",
+          "failures",
+          "pending",
+          "short"
+        ],
+        "title": "Search",
+        "type": "object"
+      },
+      "Searches": {
+        "properties": {
+          "searches": {
+            "items": {
+              "$ref": "#/components/schemas/Search"
+            },
+            "title": "Searches",
+            "type": "array"
+          }
+        },
+        "required": [
+          "searches"
+        ],
+        "title": "Searches",
+        "type": "object"
+      },
+      "Sentence": {
+        "properties": {
+          "against": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/FlowAgainst"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "anchor": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/FlowAnchor"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "at": {
+            "format": "date-time",
+            "title": "At",
+            "type": "string"
+          },
+          "before": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Before"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "check": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/FlowCheck"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "guessed": {
+            "title": "Guessed",
+            "type": "boolean"
+          },
+          "history": {
+            "items": {
+              "$ref": "#/components/schemas/OldWording"
+            },
+            "title": "History",
+            "type": "array"
+          },
+          "id": {
+            "title": "Id",
+            "type": "string"
+          },
+          "lost": {
+            "title": "Lost",
+            "type": "boolean"
+          },
+          "paper": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Beside"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "paused": {
+            "title": "Paused",
+            "type": "boolean"
+          },
+          "probes": {
+            "items": {
+              "$ref": "#/components/schemas/Probe"
+            },
+            "title": "Probes",
+            "type": "array"
+          },
+          "reworded_step": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Reworded Step"
+          },
+          "text": {
+            "title": "Text",
+            "type": "string"
+          },
+          "written": {
+            "format": "date-time",
+            "title": "Written",
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "text",
+          "anchor",
+          "guessed",
+          "lost",
+          "history",
+          "reworded_step",
+          "at",
+          "check",
+          "against",
+          "before",
+          "probes",
+          "paused",
+          "written",
+          "paper"
+        ],
+        "title": "Sentence",
+        "type": "object"
+      },
+      "Thing": {
+        "properties": {
+          "paper": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Paper"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "papers": {
+            "items": {
+              "$ref": "#/components/schemas/PaperName"
+            },
+            "title": "Papers",
+            "type": "array"
+          },
+          "searches": {
+            "items": {
+              "$ref": "#/components/schemas/Search"
+            },
+            "title": "Searches",
+            "type": "array"
+          },
+          "thread": {
+            "$ref": "#/components/schemas/Thread"
+          },
+          "topic": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Topic"
+          },
+          "workspace_id": {
+            "title": "Workspace Id",
+            "type": "string"
+          }
+        },
+        "required": [
+          "searches",
+          "workspace_id",
+          "topic",
+          "papers",
+          "paper",
+          "thread"
+        ],
+        "title": "Thing",
+        "type": "object"
+      },
+      "Thread": {
+        "properties": {
+          "answers": {
+            "items": {
+              "$ref": "#/components/schemas/Answer"
+            },
+            "title": "Answers",
+            "type": "array"
+          },
+          "last_step": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Last Step"
+          },
+          "notes": {
+            "items": {
+              "$ref": "#/components/schemas/Note"
+            },
+            "title": "Notes",
+            "type": "array"
+          },
+          "written": {
+            "title": "Written",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "notes",
+          "answers",
+          "written",
+          "last_step"
+        ],
+        "title": "Thread",
+        "type": "object"
+      },
+      "UndoCommand": {
+        "properties": {
+          "command_id": {
+            "title": "Command Id",
+            "type": "string"
+          },
+          "step_id": {
+            "title": "Step Id",
+            "type": "string"
+          },
+          "undone": {
+            "default": true,
+            "title": "Undone",
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "command_id",
+          "step_id"
+        ],
+        "title": "UndoCommand",
+        "type": "object"
+      },
       "UniverseResponse": {
         "properties": {
           "id": {
@@ -1815,6 +4097,23 @@
           "user_reason"
         ],
         "title": "VerdictCommand",
+        "type": "object"
+      },
+      "View": {
+        "properties": {
+          "quote": {
+            "$ref": "#/components/schemas/FlowAnchor"
+          },
+          "view": {
+            "title": "View",
+            "type": "string"
+          }
+        },
+        "required": [
+          "view",
+          "quote"
+        ],
+        "title": "View",
         "type": "object"
       },
       "WithdrawCommand": {
@@ -2554,6 +4853,1055 @@
         "summary": "Withdraw",
         "tags": [
           "research-universe-slice4-evidence"
+        ]
+      }
+    },
+    "/api/v2/flow/home": {
+      "get": {
+        "description": "Everything in hand, with its progress.",
+        "operationId": "home_api_v2_flow_home_get",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Home"
+                }
+              }
+            },
+            "description": "Successful Response"
+          }
+        },
+        "summary": "Home",
+        "tags": [
+          "flow"
+        ]
+      }
+    },
+    "/api/v2/flow/papers": {
+      "post": {
+        "description": "A DOI or the like opens that paper, in this thing or in one of its own. Anything else is a topic: a new thing, with a search.",
+        "operationId": "open_paper_api_v2_flow_papers_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/OpenCommand"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Opened"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Open Paper",
+        "tags": [
+          "flow"
+        ]
+      }
+    },
+    "/api/v2/flow/papers/pdf": {
+      "post": {
+        "description": "``paper``: the one in front; its own PDF replaces the abstract there.",
+        "operationId": "open_pdf_api_v2_flow_papers_pdf_post",
+        "parameters": [
+          {
+            "in": "query",
+            "name": "command_id",
+            "required": true,
+            "schema": {
+              "title": "Command Id",
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "name",
+            "required": false,
+            "schema": {
+              "default": "",
+              "maxLength": 300,
+              "title": "Name",
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "workspace_id",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Workspace Id"
+            }
+          },
+          {
+            "in": "query",
+            "name": "paper",
+            "required": false,
+            "schema": {
+              "default": "",
+              "title": "Paper",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/pdf": {
+              "schema": {
+                "format": "binary",
+                "type": "string"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Opened"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Open Pdf",
+        "tags": [
+          "flow"
+        ]
+      }
+    },
+    "/api/v2/flow/papers/{paper_id}/pdf": {
+      "get": {
+        "operationId": "original_pdf_api_v2_flow_papers__paper_id__pdf_get",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "paper_id",
+            "required": true,
+            "schema": {
+              "title": "Paper Id",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Original Pdf",
+        "tags": [
+          "flow"
+        ]
+      }
+    },
+    "/api/v2/flow/workspaces/{workspace_id}": {
+      "get": {
+        "operationId": "thing_api_v2_flow_workspaces__workspace_id__get",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "workspace_id",
+            "required": true,
+            "schema": {
+              "title": "Workspace Id",
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "paper",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Paper"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Thing"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Thing",
+        "tags": [
+          "flow"
+        ]
+      }
+    },
+    "/api/v2/flow/workspaces/{workspace_id}/board": {
+      "get": {
+        "operationId": "board_api_v2_flow_workspaces__workspace_id__board_get",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "workspace_id",
+            "required": true,
+            "schema": {
+              "title": "Workspace Id",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Board"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Board",
+        "tags": [
+          "flow"
+        ]
+      }
+    },
+    "/api/v2/flow/workspaces/{workspace_id}/board/dismiss": {
+      "post": {
+        "operationId": "dismiss_api_v2_flow_workspaces__workspace_id__board_dismiss_post",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "workspace_id",
+            "required": true,
+            "schema": {
+              "title": "Workspace Id",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PairCommand"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Board"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Dismiss",
+        "tags": [
+          "flow"
+        ]
+      }
+    },
+    "/api/v2/flow/workspaces/{workspace_id}/board/look": {
+      "post": {
+        "description": "Cui's part: which sentences may belong together, or which row each goes in. Does nothing when there is nothing new.",
+        "operationId": "look_at_board_api_v2_flow_workspaces__workspace_id__board_look_post",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "workspace_id",
+            "required": true,
+            "schema": {
+              "title": "Workspace Id",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/LookCommand"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Board"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Look At Board",
+        "tags": [
+          "flow"
+        ]
+      }
+    },
+    "/api/v2/flow/workspaces/{workspace_id}/board/place": {
+      "post": {
+        "operationId": "place_in_outline_api_v2_flow_workspaces__workspace_id__board_place_post",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "workspace_id",
+            "required": true,
+            "schema": {
+              "title": "Workspace Id",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PlaceCommand"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Board"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Place In Outline",
+        "tags": [
+          "flow"
+        ]
+      }
+    },
+    "/api/v2/flow/workspaces/{workspace_id}/check": {
+      "post": {
+        "description": "Has anyone done this already?",
+        "operationId": "check_one_api_v2_flow_workspaces__workspace_id__check_post",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "workspace_id",
+            "required": true,
+            "schema": {
+              "title": "Workspace Id",
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "paper",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Paper"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CheckCommand"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Said"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Check One",
+        "tags": [
+          "flow"
+        ]
+      }
+    },
+    "/api/v2/flow/workspaces/{workspace_id}/find": {
+      "post": {
+        "description": "Runs what was asked for. Waits like a check does; the result is kept if the page leaves.",
+        "operationId": "find_more_api_v2_flow_workspaces__workspace_id__find_post",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "workspace_id",
+            "required": true,
+            "schema": {
+              "title": "Workspace Id",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/FindCommand"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Searches"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Find More",
+        "tags": [
+          "flow"
+        ]
+      }
+    },
+    "/api/v2/flow/workspaces/{workspace_id}/move": {
+      "post": {
+        "operationId": "move_api_v2_flow_workspaces__workspace_id__move_post",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "workspace_id",
+            "required": true,
+            "schema": {
+              "title": "Workspace Id",
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "paper",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Paper"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/MoveCommand"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Said"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Move",
+        "tags": [
+          "flow"
+        ]
+      }
+    },
+    "/api/v2/flow/workspaces/{workspace_id}/oppose": {
+      "post": {
+        "description": "Does any paper report the opposite?",
+        "operationId": "oppose_api_v2_flow_workspaces__workspace_id__oppose_post",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "workspace_id",
+            "required": true,
+            "schema": {
+              "title": "Workspace Id",
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "paper",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Paper"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/OpposeCommand"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Said"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Oppose",
+        "tags": [
+          "flow"
+        ]
+      }
+    },
+    "/api/v2/flow/workspaces/{workspace_id}/probe": {
+      "post": {
+        "description": "One question about the note, resting on a quote that is on screen. No good question = none (item_id is null).",
+        "operationId": "probe_api_v2_flow_workspaces__workspace_id__probe_post",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "workspace_id",
+            "required": true,
+            "schema": {
+              "title": "Workspace Id",
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "paper",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Paper"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ProbeCommand"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Said"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Probe",
+        "tags": [
+          "flow"
+        ]
+      }
+    },
+    "/api/v2/flow/workspaces/{workspace_id}/probe-view": {
+      "post": {
+        "description": "Cui's own answer to its question. Never stored: it is not the user's.",
+        "operationId": "probe_view_api_v2_flow_workspaces__workspace_id__probe_view_post",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "workspace_id",
+            "required": true,
+            "schema": {
+              "title": "Workspace Id",
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "paper",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Paper"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ProbeViewCommand"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProbeView"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Probe View",
+        "tags": [
+          "flow"
+        ]
+      }
+    },
+    "/api/v2/flow/workspaces/{workspace_id}/say": {
+      "post": {
+        "operationId": "say_api_v2_flow_workspaces__workspace_id__say_post",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "workspace_id",
+            "required": true,
+            "schema": {
+              "title": "Workspace Id",
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "paper",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Paper"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SayCommand"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Said"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Say",
+        "tags": [
+          "flow"
+        ]
+      }
+    },
+    "/api/v2/flow/workspaces/{workspace_id}/undo": {
+      "post": {
+        "operationId": "undo_api_v2_flow_workspaces__workspace_id__undo_post",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "workspace_id",
+            "required": true,
+            "schema": {
+              "title": "Workspace Id",
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "paper",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Paper"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/UndoCommand"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Said"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Undo",
+        "tags": [
+          "flow"
+        ]
+      }
+    },
+    "/api/v2/flow/workspaces/{workspace_id}/view": {
+      "post": {
+        "description": "Cui's own opinion on one place. Never stored: it is not the user's.",
+        "operationId": "view_api_v2_flow_workspaces__workspace_id__view_post",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "workspace_id",
+            "required": true,
+            "schema": {
+              "title": "Workspace Id",
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "paper",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Paper"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Place"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/View"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "View",
+        "tags": [
+          "flow"
         ]
       }
     },

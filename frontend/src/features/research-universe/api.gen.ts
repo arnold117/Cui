@@ -225,6 +225,342 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v2/flow/home": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Home
+         * @description Everything in hand, with its progress.
+         */
+        get: operations["home_api_v2_flow_home_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v2/flow/papers": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Open Paper
+         * @description A DOI or the like opens that paper, in this thing or in one of its own. Anything else is a topic: a new thing, with a search.
+         */
+        post: operations["open_paper_api_v2_flow_papers_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v2/flow/papers/pdf": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Open Pdf
+         * @description ``paper``: the one in front; its own PDF replaces the abstract there.
+         */
+        post: operations["open_pdf_api_v2_flow_papers_pdf_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v2/flow/papers/{paper_id}/pdf": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Original Pdf */
+        get: operations["original_pdf_api_v2_flow_papers__paper_id__pdf_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v2/flow/workspaces/{workspace_id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Thing */
+        get: operations["thing_api_v2_flow_workspaces__workspace_id__get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v2/flow/workspaces/{workspace_id}/board": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Board */
+        get: operations["board_api_v2_flow_workspaces__workspace_id__board_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v2/flow/workspaces/{workspace_id}/board/dismiss": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Dismiss */
+        post: operations["dismiss_api_v2_flow_workspaces__workspace_id__board_dismiss_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v2/flow/workspaces/{workspace_id}/board/look": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Look At Board
+         * @description Cui's part: which sentences may belong together, or which row each goes in. Does nothing when there is nothing new.
+         */
+        post: operations["look_at_board_api_v2_flow_workspaces__workspace_id__board_look_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v2/flow/workspaces/{workspace_id}/board/place": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Place In Outline */
+        post: operations["place_in_outline_api_v2_flow_workspaces__workspace_id__board_place_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v2/flow/workspaces/{workspace_id}/check": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Check One
+         * @description Has anyone done this already?
+         */
+        post: operations["check_one_api_v2_flow_workspaces__workspace_id__check_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v2/flow/workspaces/{workspace_id}/find": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Find More
+         * @description Runs what was asked for. Waits like a check does; the result is kept if the page leaves.
+         */
+        post: operations["find_more_api_v2_flow_workspaces__workspace_id__find_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v2/flow/workspaces/{workspace_id}/move": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Move */
+        post: operations["move_api_v2_flow_workspaces__workspace_id__move_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v2/flow/workspaces/{workspace_id}/oppose": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Oppose
+         * @description Does any paper report the opposite?
+         */
+        post: operations["oppose_api_v2_flow_workspaces__workspace_id__oppose_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v2/flow/workspaces/{workspace_id}/probe": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Probe
+         * @description One question about the note, resting on a quote that is on screen. No good question = none (item_id is null).
+         */
+        post: operations["probe_api_v2_flow_workspaces__workspace_id__probe_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v2/flow/workspaces/{workspace_id}/probe-view": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Probe View
+         * @description Cui's own answer to its question. Never stored: it is not the user's.
+         */
+        post: operations["probe_view_api_v2_flow_workspaces__workspace_id__probe_view_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v2/flow/workspaces/{workspace_id}/say": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Say */
+        post: operations["say_api_v2_flow_workspaces__workspace_id__say_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v2/flow/workspaces/{workspace_id}/undo": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Undo */
+        post: operations["undo_api_v2_flow_workspaces__workspace_id__undo_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v2/flow/workspaces/{workspace_id}/view": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * View
+         * @description Cui's own opinion on one place. Never stored: it is not the user's.
+         */
+        post: operations["view_api_v2_flow_workspaces__workspace_id__view_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v2/gap-candidates/{candidate_id}/confirm": {
         parameters: {
             query?: never;
@@ -976,6 +1312,45 @@ export interface components {
             /** Start */
             start: number;
         };
+        /** Answer */
+        Answer: {
+            /**
+             * About
+             * @enum {string}
+             */
+            about: "term" | "other";
+            anchor: components["schemas"]["FlowAnchor"];
+            /**
+             * At
+             * Format: date-time
+             */
+            at: string;
+            /** Explanation */
+            explanation: string;
+            /** Id */
+            id: string;
+            /** Partial */
+            partial: boolean;
+            /** Question */
+            question: string;
+            quote: components["schemas"]["FlowAnchor"] | null;
+            /**
+             * Quote Status
+             * @enum {string}
+             */
+            quote_status: "found" | "absent" | "unverified";
+            /** Term */
+            term: string;
+            /** Usage */
+            usage: string;
+            usage_quote: components["schemas"]["FlowAnchor"] | null;
+            /** Uses */
+            uses: [
+                number,
+                number,
+                number
+            ][];
+        };
         /** AnswerCommand */
         AnswerCommand: {
             /** Answer Text */
@@ -1038,6 +1413,62 @@ export interface components {
             /** User Reason */
             user_reason?: string | null;
         };
+        /** Before */
+        Before: {
+            against: components["schemas"]["FlowAgainst"] | null;
+            check: components["schemas"]["FlowCheck"] | null;
+            /** Text */
+            text: string;
+        };
+        /** Beside */
+        Beside: {
+            /** Byline */
+            byline: string;
+            /** Cite */
+            cite: string;
+            /** Ref */
+            ref: string;
+            /** Title */
+            title: string;
+            /** Url */
+            url: string | null;
+        };
+        /** Block */
+        Block: {
+            /**
+             * Kind
+             * @enum {string}
+             */
+            kind: "h" | "p" | "caption" | "table" | "gap";
+            /** Page */
+            page?: number | null;
+            /** Text */
+            text: string;
+        };
+        /**
+         * Board
+         * @description The user's sentences of one thing: lines between them, and their places in the outline (as ids, never as text).
+         */
+        Board: {
+            /** Guess Due */
+            guess_due: boolean;
+            /** Guesses */
+            guesses: components["schemas"]["Guess"][];
+            /** Last Step */
+            last_step: string | null;
+            /** Left */
+            left: string[];
+            /** Links */
+            links: components["schemas"]["Link"][];
+            /** Rows */
+            rows: {
+                [key: string]: string[];
+            };
+            /** Sentences */
+            sentences: components["schemas"]["Sentence"][];
+            /** Sort Due */
+            sort_due: boolean;
+        };
         /** BranchCommand */
         BranchCommand: {
             /** Command Id */
@@ -1067,6 +1498,16 @@ export interface components {
             expected_sequence: number;
             /** Original Text */
             original_text: string;
+        };
+        /** CheckCommand */
+        CheckCommand: {
+            /**
+             * Again
+             * @default false
+             */
+            again?: boolean;
+            /** Note Id */
+            note_id: string;
         };
         /** CitationCheck */
         CitationCheck: {
@@ -1286,6 +1727,18 @@ export interface components {
             /** Text */
             text: string;
         };
+        /**
+         * Elsewhere
+         * @description The line was put into this other thing.
+         */
+        Elsewhere: {
+            /** Name */
+            name: string;
+            /** Note Id */
+            note_id: string;
+            /** Workspace Id */
+            workspace_id: string;
+        };
         /** ExternalRef */
         ExternalRef: {
             /** Excerpt */
@@ -1294,6 +1747,196 @@ export interface components {
             locator: string;
             /** Url */
             url?: string | null;
+        };
+        /** FindCommand */
+        FindCommand: {
+            /**
+             * Again
+             * @default false
+             */
+            again?: boolean;
+            /** Search Id */
+            search_id: string;
+        };
+        /**
+         * FlowAgainst
+         * @description Papers whose result goes against the sentence; ``contrary`` is the claim that was searched.
+         */
+        FlowAgainst: {
+            /** Contrary */
+            contrary: string;
+            /** Failures */
+            failures: components["schemas"]["FlowCheckFailure"][];
+            /** Papers */
+            papers: components["schemas"]["FlowCheckQuote"][];
+        };
+        /**
+         * FlowAnchor
+         * @description A place in one stored paper text. Empty ``quote`` = the whole block.
+         */
+        FlowAnchor: {
+            /** Block */
+            block: number;
+            /**
+             * End
+             * @default 0
+             */
+            end?: number;
+            /** Paper Id */
+            paper_id: string;
+            /**
+             * Quote
+             * @default
+             */
+            quote?: string;
+            /**
+             * Start
+             * @default 0
+             */
+            start?: number;
+        };
+        /**
+         * FlowCheck
+         * @description Has anyone done this already? ``skipped`` = did not read like something papers can answer.
+         */
+        FlowCheck: {
+            /**
+             * All Spans Done
+             * @default false
+             */
+            all_spans_done?: boolean;
+            /**
+             * Failures
+             * @default []
+             */
+            failures?: components["schemas"]["FlowCheckFailure"][];
+            /**
+             * Skipped
+             * @default false
+             */
+            skipped?: boolean;
+            /**
+             * Spans
+             * @default []
+             */
+            spans?: components["schemas"]["FlowCheckSpan"][];
+            /**
+             * Topic
+             * @default
+             */
+            topic?: string;
+            /**
+             * Whole
+             * @default []
+             */
+            whole?: components["schemas"]["FlowCheckWhole"][];
+        };
+        /** FlowCheckFailure */
+        FlowCheckFailure: {
+            /** Query */
+            query: string;
+            /** Reason */
+            reason: string;
+            /**
+             * Stage
+             * @enum {string}
+             */
+            stage: "search" | "judge";
+        };
+        /** FlowCheckQuote */
+        FlowCheckQuote: {
+            /** Authors */
+            authors: string[];
+            /** Cite */
+            cite: string;
+            /** Diff */
+            diff: string;
+            /** Doi */
+            doi: string | null;
+            /** Identified */
+            identified: boolean;
+            /** Quote */
+            quote: string;
+            /**
+             * Relation
+             * @enum {string}
+             */
+            relation: "done_same" | "done_opposite" | "near";
+            /**
+             * Seen
+             * @enum {string}
+             */
+            seen: "abstract" | "part";
+            /** This Paper */
+            this_paper: boolean;
+            /** Title */
+            title: string;
+            /** Url */
+            url: string;
+            /** Year */
+            year: number | null;
+        };
+        /** FlowCheckSpan */
+        FlowCheckSpan: {
+            /** Papers */
+            papers: components["schemas"]["FlowCheckQuote"][];
+            /**
+             * Status
+             * @enum {string}
+             */
+            status: "done" | "done_opposite" | "near" | "not_found_quick" | "search_failed";
+            /** Text */
+            text: string;
+        };
+        /** FlowCheckWhole */
+        FlowCheckWhole: {
+            /** Authors */
+            authors: string[];
+            /** Cite */
+            cite: string;
+            /** Doi */
+            doi: string | null;
+            /** Identified */
+            identified: boolean;
+            /** Opposite */
+            opposite: boolean;
+            /**
+             * Seen
+             * @enum {string}
+             */
+            seen: "abstract" | "part";
+            /** This Paper */
+            this_paper: boolean;
+            /** Title */
+            title: string;
+            /** Url */
+            url: string;
+            /** Year */
+            year: number | null;
+        };
+        /** FlowSearchFailure */
+        FlowSearchFailure: {
+            /** Query */
+            query: string;
+            /** Reason */
+            reason: string;
+            /**
+             * Stage
+             * @enum {string}
+             */
+            stage: "search" | "identify" | "judge";
+        };
+        /**
+         * FlowSeenQuote
+         * @description A sentence from another paper that was on screen.
+         */
+        FlowSeenQuote: {
+            /** Cite */
+            cite: string;
+            /** Quote */
+            quote: string;
+            /** Url */
+            url: string;
         };
         /** ForgeCommand */
         ForgeCommand: {
@@ -1307,6 +1950,41 @@ export interface components {
             expected_sequence: number;
             /** Release Id */
             release_id: string;
+        };
+        /** FoundPaper */
+        FoundPaper: {
+            /** Byline */
+            byline: string;
+            /** Cite */
+            cite: string;
+            /** Did */
+            did: string;
+            /**
+             * Full
+             * @enum {string}
+             */
+            full: "yes" | "no" | "unknown";
+            /** Key */
+            key: string;
+            /** Note Id */
+            note_id?: string | null;
+            /** Note Text */
+            note_text?: string | null;
+            /** Open With */
+            open_with: string;
+            /** Opened */
+            opened: string | null;
+            /** Quote */
+            quote: string;
+            /**
+             * Seen
+             * @enum {string}
+             */
+            seen: "abstract" | "part";
+            /** Title */
+            title: string;
+            /** Url */
+            url: string;
         };
         /** GapDecisionCommand */
         GapDecisionCommand: {
@@ -1341,10 +2019,79 @@ export interface components {
             /** Material Id */
             material_id: string;
         };
+        /** Guess */
+        Guess: {
+            /** A */
+            a: string;
+            /** B */
+            b: string;
+        };
         /** HTTPValidationError */
         HTTPValidationError: {
             /** Detail */
             detail?: components["schemas"]["ValidationError"][];
+        };
+        /** Home */
+        Home: {
+            /**
+             * Red
+             * @default []
+             */
+            red?: components["schemas"]["Red"][];
+            /** Things */
+            things: components["schemas"]["InHand"][];
+        };
+        /** InHand */
+        InHand: {
+            /**
+             * At
+             * Format: date-time
+             */
+            at: string;
+            check: components["schemas"]["FlowCheck"] | null;
+            /** Failed */
+            failed: boolean;
+            note: components["schemas"]["LastNote"] | null;
+            /** Offered */
+            offered: number;
+            paper: components["schemas"]["PaperName"] | null;
+            /** Papers */
+            papers: components["schemas"]["PaperName"][];
+            /** Running */
+            running: ("check" | "find") | null;
+            /** Topic */
+            topic: string | null;
+            /** Workspace Id */
+            workspace_id: string;
+        };
+        /** LastNote */
+        LastNote: {
+            /**
+             * At
+             * Format: date-time
+             */
+            at: string;
+            /** Cite */
+            cite: string | null;
+            /** Quote */
+            quote: string;
+            /** Text */
+            text: string;
+        };
+        /** Link */
+        Link: {
+            /** A */
+            a: string;
+            /** A Was */
+            a_was: string | null;
+            /** B */
+            b: string;
+            /** B Was */
+            b_was: string | null;
+            /** Step Id */
+            step_id: string;
+            /** Text */
+            text: string;
         };
         /** LiteratureChallengeCommand */
         LiteratureChallengeCommand: {
@@ -1377,6 +2124,14 @@ export interface components {
             executed_queries: string[];
             /** Suggested Query */
             suggested_query: string;
+        };
+        /** LookCommand */
+        LookCommand: {
+            /**
+             * What
+             * @enum {string}
+             */
+            what: "pairs" | "rows";
         };
         /** MaterialCommand */
         MaterialCommand: {
@@ -1412,6 +2167,42 @@ export interface components {
             /** Material Ids */
             material_ids?: string[];
         };
+        /** MoveCommand */
+        MoveCommand: {
+            /** Command Id */
+            command_id: string;
+            /** Note Id */
+            note_id: string;
+            place: components["schemas"]["Place"];
+        };
+        /** Note */
+        Note: {
+            against: components["schemas"]["FlowAgainst"] | null;
+            anchor: components["schemas"]["FlowAnchor"] | null;
+            /**
+             * At
+             * Format: date-time
+             */
+            at: string;
+            before: components["schemas"]["Before"] | null;
+            check: components["schemas"]["FlowCheck"] | null;
+            /** Guessed */
+            guessed: boolean;
+            /** History */
+            history: components["schemas"]["OldWording"][];
+            /** Id */
+            id: string;
+            /** Lost */
+            lost: boolean;
+            /** Paused */
+            paused: boolean;
+            /** Probes */
+            probes: components["schemas"]["Probe"][];
+            /** Reworded Step */
+            reworded_step: string | null;
+            /** Text */
+            text: string;
+        };
         /** NoteCommand */
         NoteCommand: {
             /** Command Id */
@@ -1420,6 +2211,44 @@ export interface components {
             expected_sequence: number;
             /** Text */
             text: string;
+        };
+        /** OldWording */
+        OldWording: {
+            /** Seen */
+            seen: string[];
+            /** Text */
+            text: string;
+        };
+        /** OpenCommand */
+        OpenCommand: {
+            /** As */
+            as?: "find" | null;
+            /** Command Id */
+            command_id: string;
+            /** Text */
+            text: string;
+            /** Workspace Id */
+            workspace_id?: string | null;
+        };
+        /** Opened */
+        Opened: {
+            other?: components["schemas"]["Elsewhere"] | null;
+            /** Paper */
+            paper: string | null;
+            /** Step Id */
+            step_id?: string | null;
+            /** Workspace Id */
+            workspace_id: string;
+        };
+        /** OpposeCommand */
+        OpposeCommand: {
+            /**
+             * Again
+             * @default false
+             */
+            again?: boolean;
+            /** Note Id */
+            note_id: string;
         };
         /** OrientationCommand */
         OrientationCommand: {
@@ -1433,6 +2262,52 @@ export interface components {
             /** Keywords */
             keywords: string[];
         };
+        /** PairCommand */
+        PairCommand: {
+            /** A */
+            a: string;
+            /** B */
+            b: string;
+            /** Command Id */
+            command_id: string;
+        };
+        /** Paper */
+        Paper: {
+            /** Blocks */
+            blocks: components["schemas"]["Block"][];
+            /** Byline */
+            byline: string;
+            /** Cite */
+            cite: string;
+            /** Has Pdf */
+            has_pdf: boolean;
+            /** Id */
+            id: string;
+            /** Missing Reason */
+            missing_reason: string | null;
+            /** Ref */
+            ref: string;
+            /**
+             * Scope
+             * @enum {string}
+             */
+            scope: "full" | "part" | "abstract";
+            /** Title */
+            title: string;
+            /** Url */
+            url: string | null;
+        };
+        /** PaperName */
+        PaperName: {
+            /** Byline */
+            byline: string;
+            /** Cite */
+            cite: string;
+            /** Ref */
+            ref: string;
+            /** Title */
+            title: string;
+        };
         /** PauseCommand */
         PauseCommand: {
             /** Command Id */
@@ -1441,6 +2316,70 @@ export interface components {
             expected_sequence: number;
             /** User Reason */
             user_reason?: string | null;
+        };
+        /** Place */
+        Place: {
+            /** Block */
+            block: number;
+            /**
+             * End
+             * @default 0
+             */
+            end?: number;
+            /**
+             * Start
+             * @default 0
+             */
+            start?: number;
+        };
+        /** PlaceCommand */
+        PlaceCommand: {
+            /** Before */
+            before?: string | null;
+            /** Command Id */
+            command_id: string;
+            /** Note Id */
+            note_id: string;
+            /** Row */
+            row: ("background" | "question" | "open" | "plan") | null;
+        };
+        /** Probe */
+        Probe: {
+            /** Answer */
+            answer: string | null;
+            /** Answer Step */
+            answer_step: string | null;
+            /** Id */
+            id: string;
+            /** Question */
+            question: string;
+            seen: components["schemas"]["FlowSeenQuote"];
+            /** Text */
+            text: string;
+        };
+        /** ProbeCommand */
+        ProbeCommand: {
+            /**
+             * Again
+             * @default false
+             */
+            again?: boolean;
+            /** Command Id */
+            command_id: string;
+            /** Note Id */
+            note_id: string;
+            /** Quotes */
+            quotes: string[];
+        };
+        /** ProbeView */
+        ProbeView: {
+            /** View */
+            view: string;
+        };
+        /** ProbeViewCommand */
+        ProbeViewCommand: {
+            /** Probe Id */
+            probe_id: string;
         };
         /** ProposeCandidateCommand */
         ProposeCandidateCommand: {
@@ -1482,6 +2421,21 @@ export interface components {
             search_scope?: "active" | "legacy";
             /** Searched At */
             searched_at?: string | null;
+        };
+        /** Red */
+        Red: {
+            /** Block */
+            block: number;
+            /** Cite */
+            cite: string | null;
+            /** Halves */
+            halves: string[];
+            /** Ref */
+            ref: string;
+            /** Text */
+            text: string;
+            /** Workspace Id */
+            workspace_id: string;
         };
         /** RelatedWorkDraftCommand */
         RelatedWorkDraftCommand: {
@@ -1540,6 +2494,159 @@ export interface components {
             /** User Reason */
             user_reason: string;
         };
+        /** Said */
+        Said: {
+            /** Back */
+            back?: string | null;
+            /**
+             * Did
+             * @enum {string}
+             */
+            did: "note" | "answer" | "revise" | "undo" | "view" | "not_built" | "check" | "polish" | "oppose" | "probe" | "reply" | "pause" | "ask_me" | "read" | "find" | "elsewhere" | "weave" | "outline" | "link";
+            /** Item Id */
+            item_id?: string | null;
+            other?: components["schemas"]["Elsewhere"] | null;
+            /** Step Id */
+            step_id?: string | null;
+            thread: components["schemas"]["Thread"];
+        };
+        /** SayCommand */
+        SayCommand: {
+            /** As */
+            as?: ("note" | "question" | "reply" | "find") | null;
+            /** Command Id */
+            command_id: string;
+            /**
+             * First Visible
+             * @default 0
+             */
+            first_visible?: number;
+            /** Instead Of */
+            instead_of?: string | null;
+            /**
+             * Last Visible
+             * @default 0
+             */
+            last_visible?: number;
+            /**
+             * Pair
+             * @default []
+             */
+            pair?: string[];
+            /** Polishing */
+            polishing?: string | null;
+            /** Probe Id */
+            probe_id?: string | null;
+            /**
+             * Quotes
+             * @default []
+             */
+            quotes?: string[];
+            /**
+             * Reading
+             * @default 0
+             */
+            reading?: number;
+            /** Row */
+            row?: ("background" | "question" | "open" | "plan") | null;
+            /** Screen */
+            screen?: ("link" | "outline") | null;
+            selection?: components["schemas"]["Place"] | null;
+            /** Text */
+            text: string;
+        };
+        /** Search */
+        Search: {
+            /** Failures */
+            failures: components["schemas"]["FlowSearchFailure"][];
+            /** Id */
+            id: string;
+            /** Papers */
+            papers: components["schemas"]["FoundPaper"][];
+            /** Pending */
+            pending: boolean;
+            /** Queries */
+            queries: string[];
+            /** Short */
+            short: boolean;
+            /** Topic */
+            topic: string;
+        };
+        /** Searches */
+        Searches: {
+            /** Searches */
+            searches: components["schemas"]["Search"][];
+        };
+        /** Sentence */
+        Sentence: {
+            against: components["schemas"]["FlowAgainst"] | null;
+            anchor: components["schemas"]["FlowAnchor"] | null;
+            /**
+             * At
+             * Format: date-time
+             */
+            at: string;
+            before: components["schemas"]["Before"] | null;
+            check: components["schemas"]["FlowCheck"] | null;
+            /** Guessed */
+            guessed: boolean;
+            /** History */
+            history: components["schemas"]["OldWording"][];
+            /** Id */
+            id: string;
+            /** Lost */
+            lost: boolean;
+            paper: components["schemas"]["Beside"] | null;
+            /** Paused */
+            paused: boolean;
+            /** Probes */
+            probes: components["schemas"]["Probe"][];
+            /** Reworded Step */
+            reworded_step: string | null;
+            /** Text */
+            text: string;
+            /**
+             * Written
+             * Format: date-time
+             */
+            written: string;
+        };
+        /** Thing */
+        Thing: {
+            paper: components["schemas"]["Paper"] | null;
+            /** Papers */
+            papers: components["schemas"]["PaperName"][];
+            /** Searches */
+            searches: components["schemas"]["Search"][];
+            thread: components["schemas"]["Thread"];
+            /** Topic */
+            topic: string | null;
+            /** Workspace Id */
+            workspace_id: string;
+        };
+        /** Thread */
+        Thread: {
+            /** Answers */
+            answers: components["schemas"]["Answer"][];
+            /** Last Step */
+            last_step: string | null;
+            /** Notes */
+            notes: components["schemas"]["Note"][];
+            /** Written */
+            written: number;
+        };
+        /** UndoCommand */
+        UndoCommand: {
+            /** Command Id */
+            command_id: string;
+            /** Step Id */
+            step_id: string;
+            /**
+             * Undone
+             * @default true
+             */
+            undone?: boolean;
+        };
         /** UniverseResponse */
         UniverseResponse: {
             /** Id */
@@ -1575,6 +2682,12 @@ export interface components {
              * @enum {string}
              */
             verdict_type: "survived" | "refuted" | "not_worth" | "boundary" | "circumstantial";
+        };
+        /** View */
+        View: {
+            quote: components["schemas"]["FlowAnchor"];
+            /** View */
+            view: string;
         };
         /** WithdrawCommand */
         WithdrawCommand: {
@@ -2039,6 +3152,626 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["CommandResponse"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    home_api_v2_flow_home_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Home"];
+                };
+            };
+        };
+    };
+    open_paper_api_v2_flow_papers_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["OpenCommand"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Opened"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    open_pdf_api_v2_flow_papers_pdf_post: {
+        parameters: {
+            query: {
+                command_id: string;
+                name?: string;
+                workspace_id?: string | null;
+                paper?: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/pdf": string;
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Opened"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    original_pdf_api_v2_flow_papers__paper_id__pdf_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                paper_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    thing_api_v2_flow_workspaces__workspace_id__get: {
+        parameters: {
+            query?: {
+                paper?: string | null;
+            };
+            header?: never;
+            path: {
+                workspace_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Thing"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    board_api_v2_flow_workspaces__workspace_id__board_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                workspace_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Board"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    dismiss_api_v2_flow_workspaces__workspace_id__board_dismiss_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                workspace_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["PairCommand"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Board"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    look_at_board_api_v2_flow_workspaces__workspace_id__board_look_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                workspace_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["LookCommand"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Board"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    place_in_outline_api_v2_flow_workspaces__workspace_id__board_place_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                workspace_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["PlaceCommand"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Board"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    check_one_api_v2_flow_workspaces__workspace_id__check_post: {
+        parameters: {
+            query?: {
+                paper?: string | null;
+            };
+            header?: never;
+            path: {
+                workspace_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["CheckCommand"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Said"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    find_more_api_v2_flow_workspaces__workspace_id__find_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                workspace_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["FindCommand"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Searches"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    move_api_v2_flow_workspaces__workspace_id__move_post: {
+        parameters: {
+            query?: {
+                paper?: string | null;
+            };
+            header?: never;
+            path: {
+                workspace_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["MoveCommand"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Said"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    oppose_api_v2_flow_workspaces__workspace_id__oppose_post: {
+        parameters: {
+            query?: {
+                paper?: string | null;
+            };
+            header?: never;
+            path: {
+                workspace_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["OpposeCommand"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Said"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    probe_api_v2_flow_workspaces__workspace_id__probe_post: {
+        parameters: {
+            query?: {
+                paper?: string | null;
+            };
+            header?: never;
+            path: {
+                workspace_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ProbeCommand"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Said"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    probe_view_api_v2_flow_workspaces__workspace_id__probe_view_post: {
+        parameters: {
+            query?: {
+                paper?: string | null;
+            };
+            header?: never;
+            path: {
+                workspace_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ProbeViewCommand"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ProbeView"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    say_api_v2_flow_workspaces__workspace_id__say_post: {
+        parameters: {
+            query?: {
+                paper?: string | null;
+            };
+            header?: never;
+            path: {
+                workspace_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["SayCommand"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Said"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    undo_api_v2_flow_workspaces__workspace_id__undo_post: {
+        parameters: {
+            query?: {
+                paper?: string | null;
+            };
+            header?: never;
+            path: {
+                workspace_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["UndoCommand"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Said"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    view_api_v2_flow_workspaces__workspace_id__view_post: {
+        parameters: {
+            query?: {
+                paper?: string | null;
+            };
+            header?: never;
+            path: {
+                workspace_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["Place"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["View"];
                 };
             };
             /** @description Validation Error */

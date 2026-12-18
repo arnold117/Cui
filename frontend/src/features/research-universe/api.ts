@@ -5,7 +5,7 @@ type S = components["schemas"]
 const BASE = "/api/v2"
 function commandId() { return globalThis.crypto?.randomUUID?.() ?? `cmd-${Date.now()}-${Math.random().toString(16).slice(2)}` }
 export function command<T extends object>(payload: T, expected_sequence: CommandEnvelope["expected_sequence"], existing?: CommandEnvelope): T & CommandEnvelope { return existing ? { ...payload, ...existing } : { ...payload, command_id: commandId(), expected_sequence } }
-async function request<T>(path: string, init?: RequestInit): Promise<T> {
+export async function request<T>(path: string, init?: RequestInit): Promise<T> {
   const response = init ? await fetch(`${BASE}${path}`, init) : await fetch(`${BASE}${path}`)
   if (!response.ok) {
     const body = await response.json().catch(() => ({ detail: response.statusText }))

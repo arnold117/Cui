@@ -1,0 +1,217 @@
+/* Look copied from the Flow design: white page, red Kaiti = the user, blue = Cui, black serif = the paper, one dark bar. */
+.fl {
+  --ink: #15181A; --grey: #55606A; --rule: #D5DADD; --mine: #BE2F1B; --cui: #2A5A88;
+  --kai: "Kaiti SC", STKaiti, KaiTi, "ZCOOL XiaoWei", serif;
+  --sans: "Noto Sans SC", "PingFang SC", system-ui, sans-serif;
+  --serif: "Source Serif 4", Georgia, "Songti SC", serif;
+  --side: clamp(16px, 3vw, 40px);
+  height: 100vh; height: 100dvh; display: flex; flex-direction: column; background: #FFF; color: var(--ink);
+  font-family: var(--sans); font-size: 15px; line-height: 1.7; overflow-wrap: anywhere; font-variant-numeric: lining-nums;
+}
+.fl button { padding: 0; border: none; background: none; color: inherit; font: inherit; cursor: pointer; }
+.fl button:disabled { color: #A9B1B7; cursor: default; text-decoration: none; }
+.fl a { color: var(--cui); text-underline-offset: 4px; text-decoration: underline; }
+.fl :is(a, button, summary, [tabindex="0"]):focus-visible { outline: 2px solid #6FA3D6; outline-offset: 3px; }
+.fl h1, .fl h2, .fl p, .fl figure, .fl blockquote { margin: 0; letter-spacing: normal; }
+.fl-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+
+.fl-top { flex: none; display: flex; align-items: center; gap: 20px; padding: 6px var(--side); font-size: 14px; color: var(--grey); }
+.fl-top a { color: var(--ink); text-decoration: none; font-family: var(--kai); font-size: 24px; min-height: 44px; display: flex; align-items: center; }
+.fl-top span { flex: 1 1 0; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.fl-top button { min-height: 44px; font-size: 13px; }
+.fl-top .fl-hand { flex: none; font-size: 14px; color: var(--ink); text-decoration: underline; text-underline-offset: 4px; }
+.fl-top .fl-hand[aria-pressed=true] { font-weight: 700; text-decoration-thickness: 2px; }
+.fl-top a.fl-home-link { font: 14px var(--sans); color: var(--grey); text-decoration: underline; text-underline-offset: 4px; }
+.fl-top [aria-pressed=true] { color: var(--ink); font-weight: 700; }
+.fl-red ul { list-style: none; margin: 8px 0 0; padding: 0; display: flex; flex-direction: column; gap: 16px; }
+.fl .fl-red button { display: flex; flex-direction: column; gap: 4px; min-height: 44px; text-align: left; }
+.fl-red .fl-mine { font-size: clamp(20px, 2vw, 28px); line-height: 1.5; }
+.fl-red small { font-size: 14px; line-height: 1.5; color: var(--grey); }
+.fl-red + div { margin-top: 28px; }
+.fl-end > div > p { padding: 14px 0; font-size: 16px; line-height: 1.7; }
+.fl-end li { border-top: 1px solid var(--rule); padding-top: 14px !important; }
+
+.fl-stage { flex: 1 1 0; min-height: 0; overflow: auto; position: relative; outline: none; }
+.fl-state { padding: 15vh var(--side); text-align: center; color: var(--grey); }
+.fl-state button { text-decoration: underline; text-underline-offset: 4px; min-height: 44px; margin: 0 10px; }
+.fl-mine { font-family: var(--kai); font-weight: 400; color: var(--mine); white-space: pre-wrap; }
+
+.fl-home { display: flex; flex-direction: column; gap: 20px; padding: 32px clamp(16px, 9vw, 136px); }
+.fl-home::before, .fl-home::after { content: ""; margin: auto; } /* centred, but still scrolls from the top when long */
+.fl-home div { color: var(--cui); }
+.fl-home p { color: var(--grey); }
+.fl-home h1 { font-size: clamp(32px, 6.4vw, 96px); line-height: 1.35; text-wrap: balance; }
+.fl-home h1.fl-mid { font-size: clamp(27px, 4.2vw, 60px); }
+.fl-home h1.fl-long { font-size: clamp(21px, 2.4vw, 34px); line-height: 1.55; }
+.fl-home h1.fl-title { font-family: var(--serif); font-weight: 600; font-size: clamp(26px, 3.6vw, 52px); line-height: 1.3; }
+
+.fl-paper { --margin: clamp(280px, 28vw, 344px); display: flow-root; max-width: 1200px; margin: 0 auto; padding: 16px calc(var(--side) + var(--margin) + 56px) 48px var(--side); font-family: var(--serif); font-size: 18px; line-height: 1.75; }
+.fl-paper > header { max-width: 720px; margin-bottom: 22px; }
+.fl-paper h1 { margin: 8px 0; font-size: clamp(24px, 2.3vw, 32px); line-height: 1.25; font-weight: 600; }
+.fl-meta { font-family: var(--sans); font-size: 14px; color: var(--grey); display: flex; flex-wrap: wrap; align-items: center; gap: 0 14px; }
+.fl-only { margin-top: 14px; padding: 12px 0 4px; border-top: 1px dashed #8FA9C0; font-family: var(--sans); font-size: 14px; color: var(--cui); display: flex; flex-wrap: wrap; align-items: center; gap: 0 14px; }
+.fl-only span, .fl-only details { flex: 1 1 100%; }
+.fl-only b { flex: 1 1 100%; font-size: 15px; }
+.fl .fl-main { display: inline-block; margin: 8px 0 2px; padding: 10px 18px; border-radius: 6px; background: var(--cui); color: #FFF; font-weight: 600; text-decoration: none; }
+.fl-only details { color: var(--grey); padding-bottom: 6px; }
+.fl-only summary { cursor: pointer; min-height: 32px; line-height: 32px; }
+.fl-only button, .fl aside button { min-height: 44px; color: var(--grey); font-family: var(--sans); font-size: 14px; text-decoration: underline; text-underline-offset: 4px; }
+
+.fl-line { margin-bottom: 18px; position: relative; }
+.fl-line-h { margin: 26px 0 8px; }
+.fl-line-h + .fl-line-h { margin-top: 0; }
+.fl-text { max-width: 720px; }
+.fl-text h2 { font-size: 19px; line-height: 1.4; font-weight: 600; }
+.fl-caption { font-size: 15px; line-height: 1.6; color: #2B3136; }
+.fl .fl-gap { font-family: var(--sans); font-size: 14px; color: var(--cui); }
+.fl-gap a { margin-left: 8px; }
+.fl-table { overflow-x: auto; font-size: 14px; line-height: 1.5; }
+.fl-table table { border-collapse: collapse; }
+.fl-table :is(td, th) { padding: 5px 14px 5px 0; text-align: left; vertical-align: top; border-bottom: 1px solid var(--rule); font-weight: 400; overflow-wrap: normal; min-width: 5em; }
+.fl-table th { font-weight: 600; }
+
+.fl mark { color: inherit; background: none; }
+.fl mark.fl-m-term { background: #D9E8F6; }
+.fl mark.fl-m-note { background: #FBE0D9; border-bottom: 2px solid var(--mine); }
+.fl mark.fl-m-here { background: #BCD7F0; border-bottom: 2px solid var(--cui); }
+::highlight(fl-picked) { background-color: #F3D9A4; color: #15181A; }
+
+/* Side notes float outside the text column: they stack below each other and never push the paper's text around. */
+.fl aside { float: right; clear: right; width: var(--margin); margin: 0 calc(-56px - var(--margin)) 26px 0; display: flex; flex-direction: column; gap: 22px; font-size: 18px; }
+.fl-note .fl-mine { font-size: 23px; line-height: 1.55; text-wrap: balance; }
+.fl-note details { font-family: var(--sans); font-size: 14px; color: var(--grey); }
+.fl-note summary { cursor: pointer; min-height: 32px; display: flex; align-items: center; width: fit-content; text-decoration: underline; text-underline-offset: 4px; }
+.fl-note .fl-mine.fl-old { font-size: 17px; color: #8C4A3E; padding: 4px 0 4px 14px; border-left: 2px solid var(--rule); }
+.fl-taken { color: #6B757D; text-decoration: underline solid #A9B1B7 1px; text-underline-offset: 6px; }
+.fl-open { text-decoration: underline dashed var(--mine) 1px; text-underline-offset: 6px; }
+.fl-check { margin-top: 6px; font-family: var(--sans); font-size: 15px; line-height: 1.7; color: var(--cui); display: flex; flex-direction: column; gap: 12px; animation: fl-in .4s; }
+.fl-note .fl-check details { color: inherit; font-size: 15px; }
+.fl-check blockquote { font-family: var(--serif); font-size: 16px; line-height: 1.6; color: var(--ink); border-left: 2px solid #8FA9C0; padding-left: 14px; margin: 2px 0 8px; }
+.fl-check .fl-src { font-size: 14px; line-height: 1.5; color: var(--grey); }
+.fl-answer { font-family: var(--sans); font-size: 15px; line-height: 1.75; color: var(--cui); display: flex; flex-direction: column; align-items: flex-start; gap: 8px; }
+.fl-answer figure { border-left: 2px solid #8FA9C0; padding-left: 14px; }
+.fl-answer figcaption { font-size: 14px; color: var(--grey); }
+.fl-answer blockquote { font-family: var(--serif); font-size: 16px; line-height: 1.65; color: var(--ink); }
+.fl-answer p button { margin-left: 10px; min-height: 0 !important; }
+.fl-moving aside { visibility: hidden; } /* makes room for the buttons without moving the text */
+.fl-put { position: absolute; top: -4px; left: calc(100% + 56px); white-space: nowrap; min-height: 44px; padding: 0 14px !important; border-radius: 8px; background: var(--cui) !important; color: #FFF !important; font-family: var(--sans) !important; font-size: 14px !important; }
+
+.fl-note [role=button] { cursor: pointer; }
+.fl-note [role=button]:hover { background: #F4F6F7; }
+
+/* 找到的论文 */
+.fl-shelf { max-width: 1180px; margin: 0 auto; padding: 24px var(--side) 48px; color: var(--cui); }
+.fl-shelf section + section { margin-top: 40px; }
+.fl-shelf h2 { font-size: clamp(24px, 2.6vw, 34px); line-height: 1.4; }
+.fl-shelf h2.fl-earlier { font-size: 21px; color: #8C4A3E; }
+.fl-shelf ol { list-style: none; margin: 0; padding: 0; }
+.fl-shelf li { position: relative; display: flex; flex-wrap: wrap; gap: 8px 48px; padding: 24px 0; border-bottom: 1px solid var(--rule); }
+.fl-shelf li > div { flex: 1 1 280px; min-width: 0; }
+.fl-shelf li > div:first-child { flex: 999 1 460px; }
+.fl-shelf h3 { margin: 0 0 6px; font-size: inherit; }
+.fl-shelf h3 button { text-align: left; font: 600 23px/1.35 var(--serif); color: var(--ink); }
+.fl-shelf h3 button::after { content: ""; position: absolute; inset: 0; } /* the whole row opens the paper */
+.fl-shelf li:hover h3 button { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 5px; }
+.fl-why { display: flex; flex-direction: column; gap: 4px; }
+.fl-why :is(summary, a, blockquote, .fl-src) { position: relative; z-index: 1; }
+.fl-why .fl-mine { font-size: 17px; }
+.fl-shelf summary { cursor: pointer; width: fit-content; min-height: 32px; display: flex; align-items: center; font-size: 14px; color: var(--grey); text-decoration: underline; text-underline-offset: 4px; }
+.fl-why blockquote { font-family: var(--serif); font-size: 16px; line-height: 1.6; color: var(--ink); border-left: 2px solid #8FA9C0; padding-left: 14px; margin: 2px 0 8px; }
+.fl-shelf .fl-src { font-size: 14px; line-height: 1.5; color: var(--grey); }
+.fl-shelf section > p { padding-top: 18px; }
+.fl-shelf section > p button { margin-left: 12px; min-height: 44px; color: var(--grey); text-decoration: underline; text-underline-offset: 4px; }
+.fl-loose { display: flex; flex-direction: column; gap: 22px; max-width: 720px; }
+.fl-loose .fl-note button { min-height: 44px; color: var(--grey); font-size: 14px; text-decoration: underline; text-underline-offset: 4px; }
+.fl-also { margin-bottom: 14px; }
+.fl-also button { color: var(--cui); min-height: 32px; text-decoration: underline; text-underline-offset: 4px; }
+
+/* 手上的事 */
+.fl-roll { position: absolute; inset: 0; z-index: 3; display: flex; }
+.fl .fl-shade { position: absolute; inset: 0; background: rgb(21 24 26 / 34%); }
+.fl-roll nav { position: relative; width: min(640px, 94%); box-sizing: border-box; overflow: auto; background: #FFF; border-right: 12px solid var(--ink); outline: none; padding: 8px var(--side) 24px; animation: fl-roll .38s ease-out; }
+.fl-roll nav > button { display: flex; flex-direction: column; gap: 4px; width: 100%; text-align: left; padding: 18px 0; border-bottom: 1px solid var(--rule); }
+.fl-roll small { font-size: 14px; color: var(--grey); }
+.fl-roll .fl-mine { font-size: clamp(22px, 2vw, 28px); line-height: 1.45; }
+.fl-roll .fl-name { font: 600 20px/1.4 var(--serif); }
+.fl-roll .fl-state-line { color: var(--cui); }
+.fl-roll p { padding-top: 18px; font-size: 14px; color: var(--grey); }
+.fl-roll p button { text-decoration: underline; min-height: 44px; }
+
+/* Polishing lies on top of the paper, which keeps its scroll place underneath. */
+.fl-body { flex: 1 1 0; min-height: 0; position: relative; display: flex; flex-direction: column; }
+
+/* The user's own sentences, over the paper: lines between them, or the outline. */
+.fl-sheet { position: absolute; inset: 0; overflow: auto; background: #FFF; outline: none; color: var(--cui); }
+.fl-sheet > div { max-width: 1240px; margin: 0 auto; padding: 16px var(--side) 48px; }
+.fl-sheet :is(ul, ol) { list-style: none; margin: 0; padding: 0; }
+.fl-sheet button { min-height: 44px; color: var(--grey); font-size: 14px; text-decoration: underline; text-underline-offset: 4px; }
+.fl-sheet p > button { margin-left: 12px; }
+.fl-sheet .fl-src { font-size: 14px; line-height: 1.5; color: var(--grey); }
+.fl-asked { display: flex; flex-direction: column; gap: 4px; margin-top: 6px; font-size: 15px; line-height: 1.6; }
+.fl-asked .fl-mine { font-size: 18px; }
+.fl-asked summary { cursor: pointer; color: var(--grey); }
+.fl-now button, .fl-asked .fl-meta button { margin-right: 14px; }
+.fl-pair > .fl-mine { font-size: clamp(21px, 2vw, 29px); line-height: 1.5; text-wrap: pretty; }
+.fl-on .fl-tie p { font-weight: 700; }
+.fl-pair { display: grid; grid-template-columns: 1fr minmax(200px, .8fr) 1fr; align-items: center; gap: 12px 24px; padding: 30px 0; border-bottom: 1px solid var(--rule); }
+.fl-tie { text-align: center; }
+.fl-tie hr { margin: 10px 0 4px; border: none; border-top: 3px dashed #8FA9C0; }
+.fl-tie div { display: flex; flex-wrap: wrap; justify-content: center; gap: 0 18px; }
+
+.fl-outline header { display: flex; flex-wrap: wrap; align-items: center; gap: 0 24px; }
+.fl-outline h1 { font-size: 18px; font-weight: 700; color: var(--ink); }
+.fl-outline label { display: block; padding: 8px 0 16px; }
+.fl-outline textarea { display: block; width: 100%; box-sizing: border-box; margin-top: 8px; padding: 12px; border: 1px solid #8FA9C0; border-radius: 6px; font: 14px/1.6 var(--sans); color: var(--ink); }
+.fl-outline section { display: grid; grid-template-columns: 112px 1fr; gap: 0 32px; padding: 20px 0; border-top: 1px solid var(--rule); }
+.fl-outline h2 { font-size: 15px; font-weight: 400; line-height: 1.5; padding-top: 10px; }
+.fl-outline section > p { padding-top: 10px; }
+.fl-outline section > p > button { padding: 12px 0; margin: -12px 0 -12px 12px; }
+.fl-outline li { display: flex; flex-wrap: wrap; gap: 4px 40px; padding: 4px 0 14px; }
+.fl-outline li > div { flex: 999 1 420px; min-width: 0; }
+.fl-outline li > .fl-from { flex: 1 1 300px; max-width: 420px; padding-top: 8px; font-size: 14px; line-height: 1.6; color: var(--grey); }
+@media (min-width: 901px) { .fl-outline li > .fl-from { flex: 0 0 340px; } }
+.fl-outline li > div > .fl-mine { font-size: clamp(22px, 2.1vw, 30px); line-height: 1.5; text-wrap: pretty; }
+.fl-left li > div > .fl-mine { color: #8C4A3E !important; font-size: 20px !important; }
+.fl-move { display: flex; flex-wrap: wrap; align-items: center; gap: 0 16px; }
+.fl-from button { min-height: 0; color: var(--cui); margin: 0 !important; }
+.fl-from blockquote { margin: 4px 0 6px; padding-left: 12px; border-left: 2px solid var(--rule); font-family: var(--serif); font-size: 15px; line-height: 1.55; color: #2B3136; }
+.fl-from b { font-weight: 700; color: var(--cui); }
+.fl-from .fl-mine { font-size: 17px; }
+
+.fl-bar { flex: none; max-height: 60vh; overflow: auto; background: var(--ink); color: #FFF; padding: 14px var(--side) 20px; padding-bottom: max(20px, env(safe-area-inset-bottom)); }
+.fl-bar > div { max-width: 1240px; margin: 0 auto; display: flex; flex-direction: column; gap: 4px; }
+.fl-says { display: flex; flex-wrap: wrap; align-items: center; gap: 0 20px; min-height: 44px; font-size: 16px; color: #B5D2EE; position: relative; }
+.fl-news { flex: 1 1 100%; }
+.fl-news button { margin-left: 14px; }
+.fl-says button { min-height: 44px; color: #FFF; font-size: 15px; text-decoration: underline; text-underline-offset: 5px; }
+.fl-row-say { display: flex; align-items: flex-end; gap: 16px; border-bottom: 2px solid #8A959C; }
+.fl-row-say:focus-within { border-color: #FFB09C; }
+.fl-grow { flex: 1 1 0; min-width: 0; display: grid; max-height: 34vh; overflow: auto; }
+.fl-grow::after { content: attr(data-text) " "; visibility: hidden; white-space: pre-wrap; } /* sizes the box to the typed or grey text */
+.fl-grow::after, .fl-grow textarea { grid-area: 1 / 1; min-width: 0; padding: 12px 0; font: 400 clamp(18px, 1.9vw, 26px)/1.4 var(--kai); overflow-wrap: anywhere; }
+.fl-grow textarea { width: 100%; resize: none; overflow: hidden; border: none; outline: none; background: transparent; color: #FFB09C; caret-color: #FFB09C; }
+.fl-grow textarea::placeholder { color: #9DA6AC; opacity: 1; }
+.fl .fl-row-say button { flex: none; min-height: 44px; margin-bottom: 8px; padding: 0 20px; border-radius: 8px; background: #FFF; color: var(--ink); font-size: 15px; font-weight: 700; }
+.fl-drop { position: fixed; inset: 12px; z-index: 5; display: grid; place-items: center; border: 3px dashed var(--cui); background: rgb(255 255 255 / 92%); color: var(--cui); font-size: 22px; pointer-events: none; }
+
+@media (max-width: 600px) { .fl-top { gap: 12px; } .fl-top .fl-back { display: none; } } /* the pressed button in the bar goes back too */
+@media (max-width: 900px) {
+  .fl-paper { padding-right: var(--side); }
+  .fl-line { display: flex; flex-direction: column; gap: 14px; }
+  .fl aside { order: 1; width: auto; margin: 0 0 8px; padding-left: 16px; border-left: 2px solid var(--rule); }
+  .fl-put { position: static; align-self: flex-start; }
+  .fl-note .fl-mine { font-size: 21px; }
+  .fl-pair { display: block; padding: 22px 0; }
+  .fl-tie { margin: 12px 0 12px 10px; padding: 6px 0 6px 18px; border-left: 3px dashed #8FA9C0; text-align: left; } /* the line runs down from one sentence to the other */
+  .fl-tie hr { display: none; }
+  .fl-tie div { justify-content: flex-start; }
+  .fl-outline section { display: block; padding: 14px 0; }
+  .fl-outline h2 { padding: 0 0 4px; }
+}
+
+@keyframes fl-up { from { opacity: 0; transform: translateY(16px); } }
+@keyframes fl-roll { from { transform: translateX(-40px); opacity: 0; } }
+@keyframes fl-in { from { opacity: 0; } }
+.fl .up { animation: fl-up .5s ease-out; }
+.fl-waiting { animation: fl-in .2s .4s backwards; } /* a note is saved faster than this; only slow answers show it */
+@media (prefers-reduced-motion: reduce) { .fl .up, .fl-waiting, .fl-check, .fl-roll nav { animation: none !important; } }

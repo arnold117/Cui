@@ -64,7 +64,7 @@ function storageKey(workspaceId: string) { return `${DRAFT_KEY_PREFIX}${workspac
 function legacyKey(workspaceId: string) { return `cui-dialogue-${workspaceId}` }
 
 /** 运行时优先 localStorage(关页不丢);测试/受限环境退到 sessionStorage。 */
-function resolveStorage(): Storage | null {
+export function resolveStorage(): Storage | null {
   try { const g = globalThis as { localStorage?: Storage }; if (g.localStorage && typeof g.localStorage.getItem === "function") return g.localStorage } catch { /* ignore */ }
   try { const g = globalThis as { sessionStorage?: Storage }; if (g.sessionStorage && typeof g.sessionStorage.getItem === "function") return g.sessionStorage } catch { /* ignore */ }
   return null
