@@ -10,7 +10,14 @@ function response(body: unknown) { return new Response(JSON.stringify(body), { s
 describe("production routes", () => {
   beforeEach(() => { fetchMock.mockReset(); window.history.replaceState({}, "", "/") })
 
-  it("renders the native start station at the root without loading legacy UI", async () => {
+  it("sends the root to /flow", async () => {
+    fetchMock.mockResolvedValue(response([]))
+    render(<App />)
+    await waitFor(() => expect(window.location.pathname).toBe("/flow"))
+  })
+
+  it("renders the native start station at /universe without loading legacy UI", async () => {
+    window.history.replaceState({}, "", "/universe")
     fetchMock.mockResolvedValueOnce(response({ id: "universe-1", library_id: "local-library" }))
     render(<App />)
     expect(screen.getByRole("heading", { name: "从哪里开始？" })).toBeInTheDocument()

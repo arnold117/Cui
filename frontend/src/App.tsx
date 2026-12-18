@@ -20,7 +20,7 @@ function ReviewRoundRedirect({ roundId }: { roundId: string }) {
   if (failure?.status === 404) return <NotFound pathname={`/review-rounds/${roundId}`} />
   return <UniverseShell trail={["问题工作区", "审查轮次"]}>{failure ? <section className="ru-state" role="alert"><p>未能打开审查轮次：{failure.message}</p><button className="ru-ink-button" onClick={() => setAttempt((n) => n + 1)}>重试</button></section> : <section className="ru-state" aria-live="polite">正在定位这一轮所在的问题…</section>}</UniverseShell>
 }
-function NotFound({ pathname }: { pathname: string }) { return <UniverseShell><section className="ru-start-station ru-retired-path"><p className="ru-kicker">未找到路径</p><h1>这个位置不存在。</h1><p className="ru-reading-copy"><code>{pathname}</code> 不是 Cui 的可用研究路径。</p><a className="ru-retired-link" href="/">回到研究宇宙</a></section></UniverseShell> }
+function NotFound({ pathname }: { pathname: string }) { return <UniverseShell><section className="ru-start-station ru-retired-path"><p className="ru-kicker">未找到路径</p><h1>这个位置不存在。</h1><p className="ru-reading-copy"><code>{pathname}</code> 不是 Cui 的可用研究路径。</p><a className="ru-retired-link" href="/universe">回到研究宇宙</a></section></UniverseShell> }
 
 function RoutedApp() {
   const { location } = useNavigation(); const { pathname, search } = location
@@ -43,7 +43,8 @@ function RoutedApp() {
   if (roundMatch) return <UniverseShell trail={["问题工作区", "审查轮次"]}><WorkspaceJourney key={roundMatch[1]} workspaceId={roundMatch[1]} roundId={roundMatch[2]} /></UniverseShell>
   if (reviewMatch) return <ReviewRoundRedirect roundId={reviewMatch[1]} />
   if (directionMatch) return <UniverseShell trail={["方向"]}><DirectionViewport directionId={directionMatch[1]} rephraseIntent={new URLSearchParams(search).get("rephrase") === "1"} sourceConclusionRef={new URLSearchParams(search).get("source_conclusion") ?? undefined} /></UniverseShell>
-  if (pathname === "/") return <UniverseShell><div className="ru-root"><StartStation /><UniverseHome /></div></UniverseShell>
+  if (pathname === "/") return <Redirect to="/flow" />
+  if (pathname === "/universe") return <UniverseShell><div className="ru-root"><StartStation /><UniverseHome /></div></UniverseShell>
   return <NotFound pathname={pathname} />
 }
 function App() { return <AppRouter><RoutedApp /></AppRouter> }

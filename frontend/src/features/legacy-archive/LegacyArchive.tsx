@@ -45,9 +45,9 @@ export function LegacyArchive({ artifactId = null, redirectedFrom }: LegacyArchi
   return (
     <div className="archive-shell">
       <header className="archive-topbar">
-        <a className="ru-wordmark" href="/" aria-label="返回 Cui 研究宇宙"><span>淬</span> Cui</a>
+        <a className="ru-wordmark" href="/universe" aria-label="返回 Cui 研究宇宙"><span>淬</span> Cui</a>
         <p>旧研究 archive <span>· 只读</span></p>
-        <a href="/">返回研究宇宙</a>
+        <a href="/universe">返回研究宇宙</a>
       </header>
       <main className="archive-main">
         <section className="archive-intro">
