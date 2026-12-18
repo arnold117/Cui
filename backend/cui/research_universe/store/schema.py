@@ -87,6 +87,15 @@ sealed_park_commands = sa.Table(
     sa.ForeignKeyConstraint(["capture_id"], ["sealed_park_captures.id"], name="fk_sealed_park_command_capture"),
 )
 
+# Paper text (and an uploaded PDF) kept out of ru_events: every read replays all events.
+flow_papers = sa.Table(
+    "flow_papers", metadata,
+    sa.Column("id", sa.Text, primary_key=True),  # sha256 of blocks
+    sa.Column("blocks", sa.JSON, nullable=False),
+    sa.Column("pdf", sa.LargeBinary),
+    sa.Column("created_at", sa.DateTime(timezone=True), nullable=False),
+)
+
 def bootstrap_test_schema(engine: sa.Engine) -> None:
     """Explicit test-only schema bootstrap; production uses Alembic migrations."""
     metadata.create_all(engine)

@@ -15,6 +15,7 @@ dependencies = [
   "psycopg2-binary",
   "alembic>=1.13",
   "httpx",
+  "pypdf",
 ]
 
 [project.optional-dependencies]

@@ -5,6 +5,7 @@ from pathlib import Path
 
 from cui.api.app import create_native_test_app
 from cui.research_universe.api.routes import LibraryContext, LocalPrincipal
+from cui.research_universe.api.flow import create_flow_router
 from cui.research_universe.api.slice9 import create_dialogue_router
 from cui.research_universe.store.event_store import InMemoryNativeEventStore
 
@@ -18,6 +19,7 @@ def build_openapi() -> dict:
     from cui.research_universe.application import Slice1Service
     service = Slice1Service(store, LocalPrincipal().id, None, None)
     app.include_router(create_dialogue_router(service, store, LibraryContext("default"), LocalPrincipal(), None), prefix="/api/v2")
+    app.include_router(create_flow_router(store, None, LibraryContext("default"), LocalPrincipal()), prefix="/api/v2")
     return app.openapi()
 
 

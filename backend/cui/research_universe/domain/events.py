@@ -354,6 +354,263 @@ class WorkspaceCrystallizationAttachedPayload(Payload):
     user_reason: str | None = None
 
 
+# --- Flow (读一篇，记一句): reading one paper inside a workspace -----------------
+
+class FlowAnchor(Payload):
+    """A place in one stored paper text. Empty ``quote`` = the whole block."""
+    paper_id: str
+    block: int = Field(ge=0)
+    start: int = Field(default=0, ge=0)
+    end: int = Field(default=0, ge=0)
+    quote: str = ""
+
+
+class FlowPaperOpenedPayload(Payload):
+    """Metadata only; the text lives in ``flow_papers`` under ``paper_id``."""
+    workspace_id: str
+    paper_id: str
+    title: str
+    cite: str
+    byline: str
+    url: str | None = None
+    scope: Literal["full", "part", "abstract"]  # part: a web search's copy of its text
+    missing_reason: str | None = None
+    key: str = ""  # which paper of the thing; "" = the one it began with, when a thing held only one
+
+
+class FlowSeenQuote(Payload):
+    """A sentence from another paper that was on screen."""
+    cite: str
+    url: str
+    quote: str
+
+
+OutlineRow: TypeAlias = Literal["background", "question", "open", "plan"]
+
+
+class FlowNoteWrittenPayload(Payload):
+    """Full state of one note; a later event with the same ``note_id`` rewords or moves it.
+    ``because``: the quotes the user was looking at when rewording it. No ``anchor`` = hangs on no passage.
+    ``said_in``: the thing that was in front when this line was put into another one.
+    ``row``: the row of the outline it was written into."""
+    workspace_id: str
+    note_id: str
+    text: str = Field(min_length=1)
+    anchor: FlowAnchor | None
+    guessed: bool
+    said_in: str | None = None
+    because: list[FlowSeenQuote] = []
+    row: OutlineRow | None = None
+    author: Literal["user"] = "user"
+
+
+class FlowQuestionAnsweredPayload(Payload):
+    workspace_id: str
+    answer_id: str
+    question: str
+    anchor: FlowAnchor
+    about: Literal["term", "other"]
+    term: str
+    quote: FlowAnchor | None
+    quote_status: Literal["found", "absent", "unverified"]
+    explanation: str
+    usage: str
+    usage_quote: FlowAnchor | None
+    partial: bool
+    author: Literal["cui"] = "cui"
+
+
+class FlowCheckPaper(Payload):
+    title: str
+    cite: str
+    authors: list[str]
+    year: int | None
+    doi: str | None
+    url: str
+    identified: bool
+    seen: Literal["abstract", "part"]
+    this_paper: bool  # the one being read
+
+
+class FlowCheckQuote(FlowCheckPaper):
+    relation: Literal["done_same", "done_opposite", "near"]
+    quote: str
+    diff: str
+
+
+class FlowCheckWhole(FlowCheckPaper):
+    opposite: bool
+
+
+class FlowCheckSpan(Payload):
+    text: str
+    status: Literal["done", "done_opposite", "near", "not_found_quick", "search_failed"]
+    papers: list[FlowCheckQuote]
+
+
+class FlowCheckFailure(Payload):
+    stage: Literal["search", "judge"]
+    query: str
+    reason: str
+
+
+class FlowCheck(Payload):
+    """Has anyone done this already? ``skipped`` = did not read like something papers can answer."""
+    skipped: bool = False
+    topic: str = ""
+    spans: list[FlowCheckSpan] = []
+    whole: list[FlowCheckWhole] = []
+    all_spans_done: bool = False
+    failures: list[FlowCheckFailure] = []
+
+
+class FlowNoteCheckedPayload(Payload):
+    """Belongs to one wording of one note: rewording needs a new check, undoing brings the old one back."""
+    workspace_id: str
+    note_id: str
+    text: str
+    check: FlowCheck
+
+
+class FlowAgainst(Payload):
+    """Papers whose result goes against the sentence; ``contrary`` is the claim that was searched."""
+    contrary: str
+    papers: list[FlowCheckQuote]
+    failures: list[FlowCheckFailure]
+
+
+class FlowNoteOpposedPayload(Payload):
+    """Like a check, it belongs to one wording of one note."""
+    workspace_id: str
+    note_id: str
+    text: str
+    against: FlowAgainst
+
+
+class FlowProbeAskedPayload(Payload):
+    """Cui's one question about one wording, resting on one quote. ``after``: the answer it follows up on."""
+    workspace_id: str
+    note_id: str
+    text: str
+    probe_id: str
+    question: str
+    seen: FlowSeenQuote
+    after: str | None = None
+    author: Literal["cui"] = "cui"
+
+
+class FlowProbeAnsweredPayload(Payload):
+    """The user's reply, as typed. Not a note: never checked, never the last sentence on the home page."""
+    workspace_id: str
+    note_id: str
+    probe_id: str
+    text: str = Field(min_length=1)
+    author: Literal["user"] = "user"
+
+
+class FlowProbePausedPayload(Payload):
+    """Set aside: no more questions about this note until the user asks for one."""
+    workspace_id: str
+    note_id: str
+    paused: bool
+
+
+class FlowStepUndonePayload(Payload):
+    """Undo (or, with ``undone=False``, put back) one earlier note, answer or reply event."""
+    workspace_id: str
+    step_id: str
+    undone: bool = True
+    said_in: str | None = None  # copied from the step
+
+
+class FlowSearchAskedPayload(Payload):
+    """The user asked for papers. The same ``search_id`` again = three more. The first one can start a thing."""
+    workspace_id: str
+    search_id: str
+    topic: str = Field(min_length=1)
+    author: Literal["user"] = "user"
+
+
+class FlowFoundPaper(Payload):
+    """A real, identified paper. ``did`` rests on ``quote``, which is in the abstract (or the part that was read).
+    Either may be empty: nothing is said that could not be checked."""
+    key: str
+    title: str
+    cite: str
+    byline: str
+    url: str
+    open_with: str  # DOI or PubMed id
+    did: str
+    quote: str
+    seen: Literal["abstract", "part"]
+    full: Literal["yes", "no", "unknown"]  # is the full text public
+    note_id: str | None = None  # the user's sentence it speaks to
+    note_text: str | None = None
+
+
+class FlowSearchFailure(Payload):
+    stage: Literal["search", "identify", "judge"]
+    query: str
+    reason: str
+
+
+class FlowPapersFoundPayload(Payload):
+    """All papers one look gave, best first; the page shows three at a time."""
+    workspace_id: str
+    search_id: str
+    queries: list[str]
+    papers: list[FlowFoundPaper]
+    failures: list[FlowSearchFailure]
+
+
+class FlowWording(Payload):
+    note_id: str
+    text: str
+
+
+class FlowPairsGuessedPayload(Payload):
+    """Cui guesses that two of the user's sentences may belong together; it does not say how. ``seen``: what it looked at."""
+    workspace_id: str
+    seen: list[FlowWording]
+    pairs: list[tuple[str, str]]
+    author: Literal["cui"] = "cui"
+
+
+class FlowPairDismissedPayload(Payload):
+    """「不是一回事」: this pair is never guessed again."""
+    workspace_id: str
+    a: str
+    b: str
+
+
+class FlowLinkWrittenPayload(Payload):
+    """The user's words about two of their sentences, as typed. ``a_text`` / ``b_text``: how those stood at that moment.
+    The same pair again = new words on the same line."""
+    workspace_id: str
+    a: str
+    b: str
+    text: str = Field(min_length=1)
+    a_text: str
+    b_text: str
+    author: Literal["user"] = "user"
+
+
+class FlowOutlineSortedPayload(Payload):
+    """Cui's sorting, as note ids only. It places sentences that have no place yet and never moves one that has."""
+    workspace_id: str
+    seen: list[FlowWording]
+    rows: dict[OutlineRow, list[str]]
+    author: Literal["cui"] = "cui"
+
+
+class FlowOutlineMovedPayload(Payload):
+    """The user put a sentence into a row, before another one or at the end; no row = taken out."""
+    workspace_id: str
+    note_id: str
+    row: OutlineRow | None
+    before: str | None = None
+
+
 Slice1Payload: TypeAlias = Annotated[
     WorkspaceCreatedPayload
     | ExplorationNoteSavedPayload
@@ -401,6 +658,22 @@ EVENT_PAYLOAD_TYPES: dict[tuple[str, int], type[Payload]] = {
     ("workspace_direction_attached", 1): WorkspaceDirectionAttachedPayload,
     ("workspace_direction_detached", 1): WorkspaceDirectionDetachedPayload,
     ("workspace_crystallization_attached", 1): WorkspaceCrystallizationAttachedPayload,
+    ("flow_paper_opened", 1): FlowPaperOpenedPayload,
+    ("flow_note_written", 1): FlowNoteWrittenPayload,
+    ("flow_question_answered", 1): FlowQuestionAnsweredPayload,
+    ("flow_note_checked", 1): FlowNoteCheckedPayload,
+    ("flow_note_opposed", 1): FlowNoteOpposedPayload,
+    ("flow_probe_asked", 1): FlowProbeAskedPayload,
+    ("flow_probe_answered", 1): FlowProbeAnsweredPayload,
+    ("flow_probe_paused", 1): FlowProbePausedPayload,
+    ("flow_step_undone", 1): FlowStepUndonePayload,
+    ("flow_search_asked", 1): FlowSearchAskedPayload,
+    ("flow_papers_found", 1): FlowPapersFoundPayload,
+    ("flow_pairs_guessed", 1): FlowPairsGuessedPayload,
+    ("flow_pair_dismissed", 1): FlowPairDismissedPayload,
+    ("flow_link_written", 1): FlowLinkWrittenPayload,
+    ("flow_outline_sorted", 1): FlowOutlineSortedPayload,
+    ("flow_outline_moved", 1): FlowOutlineMovedPayload,
 }
 
 

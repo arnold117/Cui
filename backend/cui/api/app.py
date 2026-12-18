@@ -3,6 +3,7 @@ from __future__ import annotations
 
 import os
 from contextlib import asynccontextmanager
+from functools import partial
 from typing import AsyncGenerator
 
 from alembic.config import Config
@@ -26,11 +27,15 @@ from cui.research_universe.api.slice6 import create_slice6_router
 from cui.research_universe.api.slice7 import create_corpus_search_router
 from cui.research_universe.api.slice8 import create_slice8_router
 from cui.research_universe.api.slice9 import create_dialogue_router
+from cui.research_universe.api.flow import create_flow_router
 from cui.research_universe.application import Slice1Service
 from cui.research_universe.challenge_generator import RealChallengeGenerator, RealEvidenceCandidateGenerator
 from cui.llm.client import create_client
 from cui.llm.config import load_llm_config
+from cui.find_papers import find_papers
+from cui.quick_check import FAST, check_note, deepseek_search, find_against
 from cui.research_universe.store.event_store import InMemoryNativeEventStore, NativeEventStore, PostgresNativeEventStore, UniverseAlreadyActive
+from cui.research_universe.store.paper_store import PaperStore
 from cui.research_universe.store.sealed_park_store import InMemorySealedParkStore, PostgresSealedParkStore
 
 
@@ -101,6 +106,10 @@ def create_native_app(settings: object | None = None, native_store: NativeEventS
     app.include_router(create_corpus_search_router(store, context), prefix="/api/v2")
     app.include_router(create_slice8_router(challenge_service, store, context, resolved_principal), prefix="/api/v2")
     app.include_router(create_dialogue_router(challenge_service, store, context, resolved_principal, client), prefix="/api/v2")
+    check, against, find = (partial(f, llm=client, api_key=config.api_key, base_url=config.base_url) for f in (check_note, find_against, find_papers))
+    quick = FAST if "api.deepseek.com" in (config.base_url or "") else {}
+    search = partial(deepseek_search, api_key=config.api_key) if quick else None
+    app.include_router(create_flow_router(store, PaperStore(engine), context, resolved_principal, client, check, against, find, quick, search), prefix="/api/v2")
     app.include_router(create_archive_router(PostgresRepository(engine), PostgresEventStore(engine), context.library_id), prefix="/api/v2")
     return app
 
