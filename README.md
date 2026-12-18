@@ -32,7 +32,7 @@ The model searches, grounds, finds contradictions and attacks your claim. Only y
 
 - **The attacker may read your history; the judge never does.** Only kills feed the challenger, never survivals. (Prototyped June–July 2026; archived in the redesign, not in the current code.)
 - **Precedents are picked by cause of death, not topic.** A cause of death that recurs across topics is a habit of your method, and topic-overlap retrieval throws exactly those away.
-- **No ghost-writing.** While an idea is still forming, the system asks and never drafts your claim. (The free-form claim path follows this; the guided literature mode doesn't yet.)
+- **No ghost-writing.** While an idea is still forming, the system asks and never drafts your claim. (The reading page follows this: every sentence in the outline is yours. In the earlier UI, the free-form claim path follows it and the guided literature mode doesn't.)
 - **The Lens reads only gated trajectories.** (Not in the current code; parked ideas already live in a separate sealed store.)
 
 Full write-up: [Automate the evidence, never the verdict](https://arnold117.github.io/blog/2026/automate-evidence-never-verdicts/)
@@ -55,43 +55,30 @@ Full write-up: [Automate the evidence, never the verdict](https://arnold117.gith
 
 ## Roadmap / Active Iterations
 
-Item 1 is the current focus; items 2–5 turn the unbuilt design rules above into code. Each checkbox is sized to land as one PR.
+The next two modules build on the reading page. Each checkbox is sized to land as one PR.
 
-1. **Auditable absence proof (phase 1 direction).** Turn "has anyone done X?" into a self-serve novelty check that ends in a bounded, auditable proof: coverage judged per dimension of X against quoted passages, every search logged, and a conclusion only a human signs. Spec: [PRD](docs/prd-gap-proof.md) (Chinese). An agent + ledger CLI is being prototyped.
-   - [ ] Record a failed search as a failure, never as zero hits (today the arXiv, OpenAlex and PubMed fetchers return an empty list on any error).
-   - [ ] Require full text before any paper is judged fully covered; a paper read only in abstract stays marked abstract-level and can never prove absence.
-   - [ ] Citation chasing: search the references and citing papers of the closest matches.
-   - [ ] Benchmark recall against the included studies of a published systematic review, and against a general-purpose LLM with retrieval on the same questions.
+1. **From a red part to the next paper.** A part of your sentence that the quick check did not find done stays red, and today that is where it stops. This module turns each red part into where you read next, so reading, writing and checking become a loop.
+   - [ ] "Find a paper for this" on a red part: search with that part's own words (`find_papers` with the part as the topic), skipping papers already in the thread.
+   - [ ] On the home page, each red part from last time opens straight into its suggested paper.
+   - [ ] When a later sentence's check finds that part done, the red clears and shows which paper and which quoted passage cleared it; a part is never cleared without a quote.
+   - [ ] Red parts can be placed in the outline's *still unclear* row. They are the user's own words, so the outline stays all yours.
 
-   Touches: `backend/cui/research_universe/dialogue_sources.py`, `backend/cui/legacy_archive/search/`, `backend/cui/research_universe/domain/events.py`
+   Touches: `backend/cui/research_universe/flow_board.py` (`red`, `last_red`), `backend/cui/find_papers.py`, `backend/cui/research_universe/api/flow.py`, `frontend/src/features/flow/` (`FlowPage.tsx`, `Check.tsx`, `Board.tsx`)
 
-2. **The attacker reads your history; the judge never does.** Feed your past kills, and only kills, to the challenge generator, while the verdict path stays blind to history.
-   - [ ] A projection of your kills across workspaces (claim, cause of death, your written reason), built from `verdict_confirmed` events, with survivals excluded by construction.
-   - [ ] Pass it to the three challenge prompts (first, additional, literature) and record the kills used in each challenge's `basis_refs`. Today they see only the current round: question, claim, that round's earlier attack surfaces, and any selected literature.
-   - [ ] A test that `confirm_verdict` stays a user command with no LLM call and no history input, and that no survival ever reaches a prompt.
+2. **Deep check: an auditable answer for one red part.** The quick check is one fast pass and can miss. On request, a deep check turns one red part into a bounded, auditable answer to "has anyone done this?": every search logged, coverage judged per dimension against quoted passages, and a conclusion only you sign. It runs on the agent + ledger tool in `backend/cui/proof.py`, which already records a failed search as a failure, never as zero hits. Spec: [PRD](docs/prd-gap-proof.md) (Chinese).
+   - [ ] Start it from a red part as a background job, with a spending cap the user sets first (the one complete run so far took about 12 minutes and about $9).
+   - [ ] Search PubMed, OpenAlex and Europe PMC, with the searches and their failures shown in the result.
+   - [ ] Require full text before a paper is judged to fully cover a dimension; a paper read only in abstract can never prove absence.
+   - [ ] Citation chasing: follow the references and citing papers of the closest matches (`proof.py cites`).
+   - [ ] Benchmark recall against the included studies of a published systematic review (Chen 2023: 26 of 31 so far), and against a general-purpose LLM with retrieval on the same questions.
 
-   Touches: `backend/cui/research_universe/challenge_generator.py`, `backend/cui/research_universe/application.py` (`start_review_round`, `generate_additional_challenge`, `generate_literature_challenge`, `confirm_verdict`). The June–July prototype's kill-only selection is archived in `backend/cui/legacy_archive/lens/precedent.py`.
+   Touches: `backend/cui/proof.py`, `backend/cui/proof_protocol.md`, `backend/cui/quick_check.py`, `backend/cui/research_universe/api/flow.py`, `frontend/src/features/flow/Check.tsx`
 
-3. **Precedents by cause of death, not topic.** Retrieve past kills by how they died (refuted / not worth it / boundary / circumstantial), across topics, so a flaw that recurs in your method surfaces even when the subjects share no words.
-   - [ ] Index kills by cause of death across all workspaces in a library. Every verdict already carries its cause (`VerdictConfirmedPayload.verdict_type`); nothing in `research_universe` retrieves precedents by it yet.
-   - [ ] Pick precedents for a new challenge from your most frequent causes of death, not by topic overlap. (The archived prototype took the most recent kills, and its contradiction detector ranked by shared topic words: `backend/cui/legacy_archive/lens/prefilter.py`.)
-   - [ ] A test where a kill with no word overlap but the same cause is retrieved, and a same-topic survival is not.
+**Later.** Design rules from the earlier question-workspace UI. The reading page has no verdict step, so each needs rethinking before it fits:
 
-   Touches: `backend/cui/research_universe/domain/events.py`, `backend/cui/research_universe/application.py`, `backend/cui/legacy_archive/lens/`
-
-4. **No ghost-writing in the guided literature mode.** While the idea is still forming, the six-step dialogue asks; it never drafts your hypothesis or your gap.
-   - [ ] Step 1: replace the drafted candidate hypotheses (`SYSTEM_ORIENTATION`, `POST /api/v2/workspaces/{id}/dialogue/orientation`) with questions for you to answer; keep the suggested search terms. Test that the endpoint returns no hypotheses.
-   - [ ] Step 5: you write the gap's coverage statement and the model only checks it against the selected papers (the existing citation checker), instead of drafting it (`POST /api/v2/workspaces/{id}/dialogue/gap-draft`). Test that no drafted statement comes back.
-
-   Touches: `backend/cui/research_universe/api/slice9.py`, `backend/tests/test_slice9_dialogue.py`, `frontend/src/features/research-universe/screens/WorkspaceJourney.tsx`, `frontend/src/features/research-universe/dialogueDraft.ts` (then `make contract` to regenerate the API types)
-
-5. **The Lens reads only gated trajectories.** When the Lens comes back, it learns only from claims you put through review and ruled on, never from parked ideas or unfinished rounds.
-   - [ ] A read-only projection of gated trajectories: claims with a review round and your verdict, with their challenges, answers, evidence and reasons.
-   - [ ] An import-linter contract that the Lens package cannot import the sealed PARK store.
-   - [ ] Port the archived cross-idea contradiction check (`backend/cui/legacy_archive/lens/`, `backend/cui/legacy_archive/services/lens_service.py`) to read only from that projection.
-   - [ ] A test that a parked capture never turned into a reviewed claim, and a round without a verdict, never appear in the projection.
-
-   Touches: `backend/cui/research_universe/store/sealed_park_store.py` (parked ideas already live here; raw captures never enter the event stream), `backend/cui/research_universe/application.py`, `backend/linter/contracts.py`
+- **The attacker reads your history; the judge never does.** Feed only your past kills to the challenge generator; the archived kill-only selection is in `backend/cui/legacy_archive/lens/precedent.py`.
+- **Precedents by cause of death, not topic.** Retrieve past kills by how they died, across topics, so a flaw that recurs in your method surfaces even when the subjects share no words.
+- **The Lens reads only gated trajectories.** Learn only from claims you ruled on, never from parked ideas or unfinished rounds; parked ideas already live in `backend/cui/research_universe/store/sealed_park_store.py`.
 
 ## Running locally
 
