@@ -13,19 +13,19 @@ def temporary_database_url(admin_url: str, database: str | None = None) -> tuple
     if database in _FORBIDDEN or not database.startswith(_PREFIX):
         raise ValueError("temporary database name must use the generated cui_slice2_ prefix")
     source = make_url(admin_url)
-    admin = create_engine(str(source.set(database="postgres")), isolation_level="AUTOCOMMIT")
+    admin = create_engine(source.set(database="postgres").render_as_string(hide_password=False), isolation_level="AUTOCOMMIT")
     try:
         with admin.connect() as conn:
             conn.execute(text(f'CREATE DATABASE "{database}"'))
     finally:
         admin.dispose()
-    return str(source.set(database=database)), database
+    return source.set(database=database).render_as_string(hide_password=False), database
 
 def drop_temporary_database(admin_url: str, database: str) -> None:
     if database in _FORBIDDEN or not database.startswith(_PREFIX):
         raise ValueError("refusing to drop a non-generated database")
     source = make_url(admin_url)
-    admin = create_engine(str(source.set(database="postgres")), isolation_level="AUTOCOMMIT")
+    admin = create_engine(source.set(database="postgres").render_as_string(hide_password=False), isolation_level="AUTOCOMMIT")
     try:
         with admin.connect() as conn:
             conn.execute(text(f'DROP DATABASE IF EXISTS "{database}" WITH (FORCE)'))
